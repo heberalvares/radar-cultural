@@ -100,12 +100,12 @@
   },
   {
     "nome": "Blueticket",
-    "url": "https://www.blueticket.com.br/",
+    "url": "https://www.blueticket.com.br/shows",
     "tipo": "venda",
     "situacao": "ativa",
     "desde": "2026-12-22",
-    "visita": null,
-    "nota": ""
+    "visita": "2026-12-23",
+    "nota": "A lista e os preços só aparecem no navegador. O preço está na página do evento ou em Comprar Ingressos."
   },
   {
     "nome": "Articket",

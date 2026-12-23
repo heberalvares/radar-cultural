@@ -34,12 +34,12 @@
     "cat": "Show",
     "start": "2027-01-30",
     "end": "2027-01-30",
-    "time": "A confirmar",
+    "time": "Abertura 20h. 16+",
     "venue": "Stage Music Park",
     "area": "Jurerê",
-    "why": "Show conjunto de Marcelo Falcão e Dazaranha no Stage Music Park, em Jurerê. A página não informa horário nem preço, só que a venda é pela Blueticket.",
-    "url": "https://baladasfloripa.com.br/stage-music-park-agenda-shows-verao-2026-2027/",
-    "src": "Baladas Floripa (agregador)",
+    "why": "Marcelo Falcão traz a turnê O Legado, com a carreira solo e os sucessos do Rappa, em noite dividida com o Dazaranha.",
+    "url": "https://www.blueticket.com.br/evento/42198/marcelo-falcao-dazaranha-em-floripa",
+    "src": "Blueticket (venda oficial)",
     "ver": "imprensa",
     "base": 3,
     "tags": [
@@ -49,12 +49,13 @@
     ],
     "added": "2026-12-21",
     "free": false,
-    "inteira": null,
-    "updated": "2026-12-21T12:00",
+    "inteira": "a partir de R$ 140,00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/stage-music-park-local.jpg",
     "imgSrc": "site do Music Park",
     "photoKind": "local",
-    "photoPos": "50% 50%"
+    "photoPos": "50% 50%",
+    "pnote": "Pista, 3º lote: solidário com 1 kg de alimento R$ 84,00, meia R$ 70,00. Pista VIP R$ 220,00, lounge com open bar R$ 380,00. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "dominguinho-floripa",
@@ -479,8 +480,9 @@
     ],
     "added": "2026-12-21T12:00",
     "free": false,
-    "inteira": null,
-    "updated": "2026-12-21T12:00"
+    "inteira": "R$ 80,00",
+    "updated": "2026-12-23T08:13",
+    "pnote": "Ingresso do 1º lote. Meia R$ 50,00, já no 2º lote. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "sugar-kane-zander-celula",
@@ -723,13 +725,13 @@
     "cat": "Show",
     "start": "2027-01-27",
     "end": "2027-01-27",
-    "time": "20h segundo a Viagogo; não conferido na página",
+    "time": "Abertura 20h. 18+",
     "venue": "John Bull Pub Floripa",
     "area": "Lagoa da Conceição",
-    "why": "Noite de reggae com The Wailers e Pato Banton no John Bull, em dois shows completos. Preço não encontrado.",
-    "url": "https://www.bandsintown.com/e/1040962039",
-    "src": "Bandsintown (texto visto em resultado de busca; o site não permite abrir a página) e Viagogo (horário)",
-    "ver": "confirmar",
+    "why": "Noite de reggae com The Wailers e Pato Banton no John Bull, em dois shows completos.",
+    "url": "https://www.blueticket.com.br/evento/42258/the-wailers-e-pato-banton-summer-reggae-tour-2027-florianopolissc",
+    "src": "Blueticket (venda oficial)",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "reggae",
@@ -737,12 +739,13 @@
     ],
     "added": "2026-12-21T12:00",
     "free": false,
-    "inteira": null,
-    "updated": "2026-12-21T12:00",
+    "inteira": "R$ 380,00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/john-bull-local.jpg",
     "imgSrc": "site do John Bull Floripa",
     "photoKind": "local",
-    "photoPos": "50% 40%"
+    "photoPos": "50% 40%",
+    "pnote": "Ingresso do 3º lote. Solidário com 1 kg de alimento R$ 210,00, meia R$ 190,00. Taxa de 15% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "hot-water-music-desgosto-2027",
@@ -1058,7 +1061,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 20,00",
     "why": "Show de pagode e samba no Franz Cabaret, na Rua Cristóvão Nunes Pires, no Centro.",
     "url": "https://www.pensanoevento.com.br/eventos/114619/rodrigo-real-e-banda-pagode-e-samba",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1070,11 +1073,12 @@
       "samba"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista, 1º lote, com taxa de R$ 2,50 à parte. Dupla de ingressos R$ 30,00, mezanino R$ 35,00, mesa para quatro R$ 100,00. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-amandah-amancio-26-12",
@@ -1086,7 +1090,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 30,00",
     "why": "Show de Amandah Amâncio e banda no Franz Cabaret. A fonte não informa o gênero.",
     "url": "https://www.pensanoevento.com.br/eventos/115519/amandah-amancio-e-banda",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1097,11 +1101,12 @@
       "banda local"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista, 1º lote. Mezanino R$ 50,00, mesa para quatro R$ 180,00. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-dudu-fileti-28-12",
@@ -1113,7 +1118,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 30,00",
     "why": "Pré-réveillon de pop e rock com Dudu Fileti no Franz Cabaret.",
     "url": "https://www.pensanoevento.com.br/eventos/114871/pre-reveillon-dudu-fileti-poprock",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1124,11 +1129,12 @@
       "pop rock"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista, 1º lote. Mezanino R$ 50,00, mesa para quatro R$ 200,00. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-reveillon-sound-trio-31-12",
@@ -1140,7 +1146,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "a partir de R$ 550,00",
     "why": "Réveillon no Franz Cabaret com o Sound Trio e o Grupo TBT.",
     "url": "https://www.pensanoevento.com.br/eventos/108400/reveillon-do-franz-sound-trio-grupo-tbt",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1152,11 +1158,12 @@
       "pagode"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista com open bar e shows. Com jantar no bistrô ou mesa de apoio R$ 1.100,00, com jantar e mesa no mezanino R$ 1.500,00. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-ed1000sons-08-01",
@@ -1168,7 +1175,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 30,00",
     "why": "Noite de repertório de soul e MPB brasileira, com músicas de Tim Maia, Ed Motta, Seu Jorge, Sandra de Sá e Jorge Ben.",
     "url": "https://www.pensanoevento.com.br/eventos/115378/tim-maia-ed-motta-seu-jorge-sandra-de-sa-jorge-ben-por-ed1000sons-e-banda",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1180,11 +1187,12 @@
       "MPB"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista, 1º lote. Mezanino R$ 60,00, mesa para quatro a partir de R$ 200,00. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-dudu-fileti-15-01",
@@ -1196,7 +1204,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 30,00",
     "why": "Noite de pop e rock com Dudu Fileti no Franz Cabaret.",
     "url": "https://www.pensanoevento.com.br/eventos/115379/dudu-fileti-poprock",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1207,11 +1215,12 @@
       "pop rock"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista, 1º lote. Mezanino R$ 60,00, mesa para quatro R$ 200,00. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-reis-do-nada-29-01",
@@ -1223,7 +1232,7 @@
     "venue": "Franz Cabaret",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 30,00",
     "why": "Show do Reis do Nada no Franz Cabaret. Na TocaOnde, a banda aparece em outra noite de soul, no Nidus.",
     "url": "https://www.pensanoevento.com.br/eventos/115381/reis-do-nada",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
@@ -1235,11 +1244,12 @@
       "banda local"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
-    "photoPos": "50% 38%"
+    "photoPos": "50% 38%",
+    "pnote": "Pista, 1º lote. Mezanino R$ 50,00, mesa para quatro R$ 200,00. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "franz-3afio-30-01",
@@ -1252,7 +1262,7 @@
     "area": "Centro",
     "free": false,
     "inteira": null,
-    "why": "Noite de rock com a banda 3AFIO no Franz Cabaret. Em 23/12/2026 o show não aparecia mais na agenda da casa no Pensa no Evento, sem aviso de cancelamento. Confirme com o Franz antes de ir.",
+    "why": "Noite de rock com a banda 3AFIO no Franz Cabaret. Em 23/12/2026 a página de venda saiu do ar e o show não estava na agenda da casa, sem aviso de cancelamento. Confirme com o Franz antes de ir.",
     "url": "https://www.pensanoevento.com.br/eventos/115382/banda-3afio-rock",
     "src": "Pensanoevento, agenda do Franz Cabaret (linkada pelo site do Franz). Preço não aparece na página",
     "ver": "confirmar",
@@ -1263,7 +1273,7 @@
       "banda local"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
@@ -1275,11 +1285,11 @@
     "cat": "Show",
     "start": "2027-01-12",
     "end": "2027-01-12",
-    "time": "Portas 19h, show 20h",
+    "time": "Portas 19h, show 20h. 12+",
     "venue": "Delfino 146",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 50,00",
     "why": "Show de Arele e As Comadres no Delfino 146 (Rua Luís Delfino, 146, Centro). Classificação 12 anos.",
     "url": "https://www.pensanoevento.com.br/eventos/115375/arele-e-as-comadres",
     "src": "Pensanoevento (agregador de ingressos); a página não mostra valores",
@@ -1292,7 +1302,8 @@
       "artistas mulheres"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00"
+    "updated": "2026-12-23T08:13",
+    "pnote": "Bar ou mesa, sem lugar marcado. Taxa de 10% à parte. Visto em 23/12/2026."
   },
   {
     "id": "jazzinn-trio-toicinho-21-12",
@@ -1327,7 +1338,7 @@
     "cat": "Show",
     "start": "2026-12-26",
     "end": "2026-12-26",
-    "time": "Horário a confirmar",
+    "time": "21h",
     "venue": "Ovelha Negra Collective",
     "area": "Florianópolis",
     "free": false,
@@ -1343,7 +1354,7 @@
       "banda local"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00"
+    "updated": "2026-12-23T08:13"
   },
   {
     "id": "galeria-lama-dandara-negra-si-23-12",
@@ -1400,22 +1411,23 @@
     "cat": "Show",
     "start": "2026-12-27",
     "end": "2026-12-27",
-    "time": "17h",
+    "time": "17h às 3h. 18+",
     "venue": "Nidus",
-    "area": "Florianópolis",
+    "area": "Rio Tavares",
     "free": false,
-    "inteira": null,
-    "why": "Samba no fim da tarde, com o projeto Naquela Mesa.",
-    "url": "https://tocaonde.com.br/events/415771-naquela-mesa-nidus-florianopolis",
-    "src": "TocaOnde (agregador)",
-    "ver": "confirmar",
+    "inteira": "R$ 37,00",
+    "why": "Noite CANTO no Nidus: o quarteto Naquela Mesa toca MPB, samba e soul, e depois entram os DJs Flávia Martini, Makal e Tru3 Beats.",
+    "url": "https://www.pensanoevento.com.br/eventos/114678/canto",
+    "src": "Pensanoevento (venda de ingressos do Nidus)",
+    "ver": "imprensa",
     "base": 2,
     "tags": [
       "bar",
       "samba"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00"
+    "updated": "2026-12-23T08:13",
+    "pnote": "Ingresso do 1º lote. O promocional esgotou. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "nidus-reis-do-nada-koke-30-12",
@@ -1423,15 +1435,15 @@
     "cat": "Show",
     "start": "2026-12-30",
     "end": "2026-12-30",
-    "time": "Horário a confirmar",
+    "time": "Abre às 19h, Reis do Nada 21h, até 3h. 18+",
     "venue": "Nidus",
-    "area": "Florianópolis",
+    "area": "Rio Tavares",
     "free": false,
-    "inteira": null,
-    "why": "Noite de soul com a banda Reis do Nada, o DJ Koke e Cacau Porto.",
-    "url": "https://tocaonde.com.br/events/414635-reis-do-nada-nidus-florianopolis",
-    "src": "TocaOnde (agregador)",
-    "ver": "confirmar",
+    "inteira": "R$ 50,00",
+    "why": "R&B brasileiro da banda Reis do Nada, de Florianópolis. Cacau Porto abre às 19h e o DJ Koke fecha a noite a partir das 22h30.",
+    "url": "https://www.pensanoevento.com.br/eventos/115308/reis-do-nada",
+    "src": "Pensanoevento (venda de ingressos do Nidus)",
+    "ver": "imprensa",
     "base": 3,
     "tags": [
       "bar",
@@ -1439,7 +1451,8 @@
       "banda local"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-21T12:00"
+    "updated": "2026-12-23T08:13",
+    "pnote": "Ingresso do 2º lote, com uma unidade restante na consulta. Os anteriores esgotaram. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "garden-sextinha-mc-soul-samba-26-12",
@@ -1451,7 +1464,7 @@
     "venue": "Garden Family & Friends",
     "area": "Campeche",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 60,00",
     "why": "Roda de samba e pagode com o SoulSamba no Garden Family & Friends (Av. Campeche, 3050), em clima de pré-réveillon. A página não informa a hora do show.",
     "url": "https://www.pensanoevento.com.br/eventos/113642/sextinha-no-garden",
     "src": "Pensa no Evento (plataforma de venda)",
@@ -1463,7 +1476,8 @@
       "pagode"
     ],
     "added": "2026-12-21T12:00",
-    "updated": "2026-12-23T07:21"
+    "updated": "2026-12-23T08:13",
+    "pnote": "Ingresso do 1º lote. O lote promocional esgotou. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "zemane-roda-ginga-mulher-23-12",
@@ -1499,7 +1513,7 @@
     "venue": "Tree House Bar",
     "area": "Lagoa da Conceição",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 40,00",
     "why": "Noite de blues e rock no Tree House Bar (Rua Henrique Vera do Nascimento, 255). Abre a banda Papaswamp, depois toca a Carta Oro, e a noite termina em jam session com convidados.",
     "url": "https://www.sympla.com.br/evento/jam-sessions-n7-blues-rock-n-roll/3685935",
     "src": "Sympla (plataforma de venda)",
@@ -1511,7 +1525,9 @@
       "rock",
       "jam"
     ],
-    "added": "2026-12-21T12:00"
+    "added": "2026-12-21T12:00",
+    "pnote": "Ingresso único, 2º lote. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026.",
+    "updated": "2026-12-23T08:13"
   },
   {
     "id": "lamacau-tributo-chico-science-bugio-25-12",
@@ -1523,7 +1539,7 @@
     "venue": "Centro Bugio",
     "area": "Centro",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 40,00",
     "why": "Tributo a Chico Science e à Nação Zumbi no Centro Bugio (Rua Victor Meirelles, 112), organizado pela Bugio Produções.",
     "url": "https://www.sympla.com.br/evento/lamacau-tributo-a-chico-science/3669141",
     "src": "Sympla (plataforma de venda)",
@@ -1534,7 +1550,9 @@
       "Chico Science",
       "Nação Zumbi"
     ],
-    "added": "2026-12-21T12:00"
+    "added": "2026-12-21T12:00",
+    "pnote": "Ingresso do 2º lote. O 1º esgotou. Taxa de 10% à parte. Os lotes mudam. Visto em 23/12/2026.",
+    "updated": "2026-12-23T08:13"
   },
   {
     "id": "garden-kamisa-10-29-12",
@@ -1546,7 +1564,7 @@
     "venue": "Garden Family & Friends",
     "area": "Campeche",
     "free": false,
-    "inteira": null,
+    "inteira": "R$ 115,00",
     "why": "Tarde e noite de pagode com o grupo Kamisa 10 e a participação de Vit, no Garden Family & Friends (Av. Campeche, 3050). Classificação 18 anos.",
     "url": "https://www.pensanoevento.com.br/eventos/114507/garden-apresenta-kamisa-10",
     "src": "Pensa no Evento (plataforma de venda)",
@@ -1556,7 +1574,9 @@
       "bar",
       "pagode"
     ],
-    "added": "2026-12-21T12:00"
+    "added": "2026-12-21T12:00",
+    "pnote": "Ingresso do 5º lote. Os quatro primeiros esgotaram. Mesas e camarotes à parte. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026.",
+    "updated": "2026-12-23T08:13"
   },
   {
     "id": "michel-de-moraes-duo-balburdia-22-12",
@@ -2024,22 +2044,22 @@
     "cat": "Show",
     "start": "2027-11-20",
     "end": "2027-11-20",
-    "time": "A confirmar",
+    "time": "Abertura 20h",
     "venue": "Arena Opus",
     "area": "São José",
     "why": "Turnê de 40 anos da dupla sertaneja, na Arena Opus.",
-    "url": "https://www.arenaopus.com/",
-    "src": "Site oficial da Arena Opus",
-    "ver": "confirmar",
+    "url": "https://viva.com.br/cultura-e-lazer/bruno-marrone-fazem-turne-de-40-anos-no-pais-veja-datas-locais-e-precos.html",
+    "src": "Site oficial da Arena Opus (data) e Viva (horário e preço)",
+    "ver": "imprensa",
     "base": 2,
     "tags": [
       "sertanejo"
     ],
     "added": "2026-12-23T00:11",
-    "updated": "2026-12-23T00:11",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": "O site da Arena Opus não informa horário nem preço. Venda em eventim.com.br. Visto em 23/12/2026."
+    "inteira": "a partir de R$ 245,00",
+    "pnote": "Pista. Terraço Central R$ 295,00, Pista Premium R$ 525,00, mesas a partir de R$ 1.195,00. Venda pela Eventim. Fonte: Viva. Visto em 23/12/2026."
   },
   {
     "id": "titas-acustico-arena-opus-27-11",
@@ -2047,22 +2067,22 @@
     "cat": "Show",
     "start": "2027-11-27",
     "end": "2027-11-27",
-    "time": "A confirmar",
+    "time": "Abertura 16h",
     "venue": "Arena Opus",
     "area": "São José",
     "why": "Turnê de 30 anos do Acústico MTV, com seis integrantes que participaram da gravação, entre eles Nando Reis e Paulo Miklos.",
-    "url": "https://www.arenaopus.com/",
-    "src": "Site oficial da Arena Opus",
-    "ver": "confirmar",
+    "url": "https://viva.com.br/cultura-e-lazer/novo-encontro-titas-voltam-a-se-reunir-para-celebrar-30-anos-do-acustico.html",
+    "src": "Site oficial da Arena Opus (data) e Viva (horário e preço)",
+    "ver": "imprensa",
     "base": 4,
     "tags": [
       "rock brasileiro"
     ],
     "added": "2026-12-23T00:11",
-    "updated": "2026-12-23T00:11",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": "O site da Arena Opus não informa horário nem preço. Venda em eventim.com.br. Visto em 23/12/2026."
+    "inteira": "a partir de R$ 345,00",
+    "pnote": "Pista. Terraço coletivo R$ 445,00, Pista Premium e camarotes R$ 545,00. Venda pela Eventim. Fonte: Viva. Visto em 23/12/2026."
   },
   {
     "id": "jazzinn-elas-elis-gal-rita-06-01",
@@ -2084,10 +2104,10 @@
       "MPB"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null
+    "inteira": "R$ 40,00",
+    "pnote": "Assento individual. Mesa para dois R$ 80,00, para quatro R$ 160,00. Taxa de 10% à parte. Visto em 23/12/2026."
   },
   {
     "id": "jazzinn-especial-70-80-maquina-vapor-07-01",
@@ -2108,10 +2128,10 @@
       "tributo"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null
+    "inteira": "R$ 40,00",
+    "pnote": "Assento individual. Mesa para dois R$ 80,00, para quatro R$ 160,00. Taxa de 10% à parte. Visto em 23/12/2026."
   },
   {
     "id": "jazzinn-cherry-pop-rock-80-08-01",
@@ -2133,10 +2153,10 @@
       "pop rock"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null
+    "inteira": "R$ 50,00",
+    "pnote": "Assento individual. Mesa para dois R$ 100,00, para quatro R$ 200,00. Taxa de 10% à parte. Visto em 23/12/2026."
   },
   {
     "id": "jazzinn-rock-britanico-janela-sonora-09-01",
@@ -2158,10 +2178,10 @@
       "rock"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null
+    "inteira": "R$ 60,00",
+    "pnote": "Assento individual. Mesa para dois R$ 120,00, para quatro R$ 240,00. Taxa de 10% à parte. Visto em 23/12/2026."
   },
   {
     "id": "franz-rodrigo-real-07-01",
@@ -2183,10 +2203,10 @@
       "samba"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null,
+    "inteira": "R$ 20,00",
+    "pnote": "Pista, 1º lote, com taxa de R$ 2,50 à parte. Dupla de ingressos R$ 35,00, mezanino R$ 35,00, mesa para quatro a partir de R$ 100,00. Os lotes mudam. Visto em 23/12/2026.",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
@@ -2212,10 +2232,10 @@
       "samba"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null,
+    "inteira": "R$ 20,00",
+    "pnote": "Pista, 1º lote, com taxa de R$ 2,50 à parte. Dupla de ingressos R$ 35,00, mezanino R$ 40,00, mesa para quatro R$ 120,00. Os lotes mudam. Visto em 23/12/2026.",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
@@ -2269,10 +2289,10 @@
       "pagode"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null,
+    "inteira": "R$ 20,00",
+    "pnote": "Pista, 1º lote, com taxa de R$ 2,50 à parte. Dupla de ingressos R$ 35,00, mezanino R$ 30,00, mesa para quatro a partir de R$ 100,00. Os lotes mudam. Visto em 23/12/2026.",
     "photo": "img/franz-local.jpg",
     "imgSrc": "site do Franz Cabaret",
     "photoKind": "local",
@@ -2322,10 +2342,10 @@
       "pagode"
     ],
     "added": "2026-12-23T07:21",
-    "updated": "2026-12-23T07:21",
+    "updated": "2026-12-23T08:13",
     "free": false,
-    "inteira": null,
-    "pnote": null
+    "inteira": "a partir de R$ 55,00",
+    "pnote": "Feminino R$ 55,00 no 1º lote, masculino R$ 75,00 no lote promocional. Mesas e lounges à parte. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026."
   },
   {
     "id": "imigracao-italiana-jardins-mhsc",
@@ -2350,5 +2370,83 @@
     "free": true,
     "inteira": null,
     "pnote": null
+  },
+  {
+    "id": "dino-fonseca-stage-15-01",
+    "name": "Dino Fonseca, Simplesmente Dino",
+    "start": "2027-01-15",
+    "time": "Abertura 20h. 16+",
+    "venue": "Stage Music Park",
+    "area": "Jurerê",
+    "why": "Turnê Simplesmente Dino, do cantor de pop rock que rodou o país com o show Back to the 80's. Tem setor de mesas e pista.",
+    "url": "https://www.blueticket.com.br/evento/40488/dino-fonseca",
+    "base": 3,
+    "tags": [
+      "pop rock"
+    ],
+    "inteira": "a partir de R$ 120,00",
+    "pnote": "Pista, 2º lote, meia R$ 60,00. Cadeira em mesa prata R$ 340,00, bistrô para seis R$ 1.200,00, mesa ouro para quatro R$ 2.000,00. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026.",
+    "photo": "img/stage-music-park-local.jpg",
+    "imgSrc": "site do Music Park",
+    "photoKind": "local",
+    "photoPos": "50% 50%",
+    "cat": "Show",
+    "end": "2027-01-15",
+    "src": "Blueticket (venda oficial)",
+    "ver": "imprensa",
+    "free": false,
+    "added": "2026-12-23T08:13",
+    "updated": "2026-12-23T08:13"
+  },
+  {
+    "id": "floripa-rock-festival-20-03",
+    "name": "Floripa Rock Festival 2027",
+    "start": "2027-03-20",
+    "time": "Abertura 18h. 16+",
+    "venue": "Stage Music Park",
+    "area": "Jurerê",
+    "why": "Edição de cinco anos do festival, com Os Paralamas do Sucesso, Nando Reis, Di Ferrero, Duca Leindecker e Reação em Cadeia.",
+    "url": "https://www.blueticket.com.br/evento/42460/floripa-rock-festival-2027-florianopolis",
+    "base": 4,
+    "tags": [
+      "festival",
+      "rock brasileiro"
+    ],
+    "inteira": "a partir de R$ 140,00",
+    "pnote": "Pista, 1º lote: solidário com 1 kg de alimento R$ 84,00, meia R$ 70,00. Pista VIP R$ 200,00, lounge R$ 260,00, backstage com open bar R$ 1.300,00. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026.",
+    "photo": "img/stage-music-park-local.jpg",
+    "imgSrc": "site do Music Park",
+    "photoKind": "local",
+    "photoPos": "50% 50%",
+    "cat": "Show",
+    "end": "2027-03-20",
+    "src": "Blueticket (venda oficial)",
+    "ver": "imprensa",
+    "free": false,
+    "added": "2026-12-23T08:13",
+    "updated": "2026-12-23T08:13"
+  },
+  {
+    "id": "fundo-de-quintal-biguacu-11-04",
+    "name": "Fundo de Quintal, 50 anos",
+    "start": "2027-04-11",
+    "time": "Abertura 15h, show 19h. 14+",
+    "venue": "Centro de Eventos Fênix",
+    "area": "Biguaçu",
+    "why": "Show dos 50 anos do grupo de samba nascido no Cacique de Ramos, com homenagem a artistas e lideranças negras da Grande Florianópolis.",
+    "url": "https://www.blueticket.com.br/evento/42025/fundo-de-quintal-50-anos-o-legado-e-as-vozes-negras-da-grande-florianopolis",
+    "base": 4,
+    "tags": [
+      "samba"
+    ],
+    "inteira": "a partir de R$ 42,00",
+    "pnote": "Pista VIP promocional, 1º lote. A página não mostrou o preço da pista comum. Mesa bistrô R$ 210,00, mesa premium R$ 420,00. Taxa de 12% à parte. Os lotes mudam. Visto em 23/12/2026.",
+    "cat": "Show",
+    "end": "2027-04-11",
+    "src": "Blueticket (venda oficial)",
+    "ver": "imprensa",
+    "free": false,
+    "added": "2026-12-23T08:13",
+    "updated": "2026-12-23T08:13"
   }
 ]

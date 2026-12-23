@@ -17,6 +17,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 `fontes.json` é o cadastro de fontes e cresce com o tempo. As listas acima são o ponto de partida.
 - Em toda rodada, procure pelo menos uma fonte que ainda não esteja no cadastro: site ou agenda de teatro, centro cultural, museu, galeria, casa de show, grupo de teatro, universidade, prefeitura, produtora, bilheteria ou veículo local. Comece por teatro.
 - Comece pelas referências do dono: cada link que ele enviou aponta para uma casa, uma produtora e uma bilheteria. Procure a agenda de cada uma e o que mais publicam na Grande Florianópolis.
+- Pensa no Evento, Sympla e Blueticket só mostram preço no navegador. Para achar a venda de um evento visto em agregador, busque o nome da casa em pensanoevento.com.br/eventos/busca?q= e em blueticket.com.br/shows.
 - Minha Entrada, Ticketmaster, Eventim e Shotgun recusam navegador automático. Não insista: busque a data no site da casa e horário e preço na imprensa.
 - Caminhos: o local de um evento encontrado, links de agenda nas páginas visitadas, buscas por bairro ou por tipo de espaço.
 - Só entra fonte que você abriu, que publica eventos presenciais da Grande Florianópolis e que teve programação nos últimos 6 meses. Use o endereço da página de agenda, não a página inicial, quando houver.
