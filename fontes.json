@@ -187,5 +187,14 @@
     "desde": "2026-12-22",
     "visita": null,
     "nota": "Recusa acesso direto."
+  },
+  {
+    "nome": "DiskIngressos",
+    "url": "https://www.diskingressos.com.br/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": "2026-12-22",
+    "nota": "Vende peças do Teatro Pedro Ivo e do Teatro Ademir Rosa. O conteúdo só carrega em navegador: na página inicial, buscar por Florianópolis."
   }
 ]

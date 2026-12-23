@@ -1628,5 +1628,77 @@
       "dj"
     ],
     "added": "2026-12-21T12:00"
+  },
+  {
+    "id": "moscovis-motociclista-globo-da-morte",
+    "name": "O Motociclista no Globo da Morte",
+    "cat": "Teatro",
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "time": "Sáb 20h, dom 19h. 60 min. 14+",
+    "venue": "Teatro Governador Pedro Ivo",
+    "area": "Florianópolis",
+    "why": "Monólogo com Eduardo Moscovis, texto de Leonardo Netto e direção de Rodrigo Portella. Um matemático pacífico conta como se envolveu em um ato de violência. Não é permitida a entrada após o início.",
+    "url": "https://www.diskingressos.com.br/event/4515",
+    "src": "DiskIngressos (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 4,
+    "tags": [
+      "teatro",
+      "monólogo"
+    ],
+    "added": "2026-12-22T23:59",
+    "updated": "2026-12-22T23:59",
+    "free": false,
+    "inteira": "a partir de R$ 150,00",
+    "pnote": "Menor inteira, nas frisas e nos mezaninos. Plateia alta R$ 180,00, plateia VIP R$ 200,00. Meia pela metade. Taxa de 12% à parte. Preços vistos na sessão de sábado. Fonte: DiskIngressos, 22/12/2026."
+  },
+  {
+    "id": "tom-na-fazenda-ademir-rosa-2027",
+    "name": "Tom na Fazenda",
+    "cat": "Teatro",
+    "start": "2027-02-20",
+    "end": "2027-02-21",
+    "time": "Sáb 20h (portas 19h), dom 18h (portas 17h). 18+",
+    "venue": "Teatro Ademir Rosa (CIC)",
+    "area": "Agronômica",
+    "why": "Peça do canadense Michel Marc Bouchard, com Armando Babaioff e Denise Del Vecchio e direção de Rodrigo Portella. No funeral do companheiro, Tom descobre que a família não sabia da relação.",
+    "url": "https://www.diskingressos.com.br/grupo/3729/2027-02-20/sc/florianopolis/tom-na-fazenda",
+    "src": "DiskIngressos (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 4,
+    "tags": [
+      "teatro",
+      "drama"
+    ],
+    "added": "2026-12-22T23:59",
+    "updated": "2026-12-22T23:59",
+    "free": false,
+    "inteira": "a partir de R$ 100,00",
+    "pnote": "Menor inteira, na plateia alta. Plateia baixa R$ 140,00 (filas K a S) e R$ 180,00 (filas A a J). Meia pela metade. Taxa de 12% à parte. Preços vistos na sessão de sábado. Fonte: DiskIngressos, 22/12/2026."
+  },
+  {
+    "id": "ballet-kiev-lago-cisnes",
+    "name": "Ballet de Kiev: O Lago dos Cisnes",
+    "cat": "Teatro",
+    "start": "2027-02-26",
+    "end": "2027-02-26",
+    "time": "Portas 19h, espetáculo 20h. 2h15, com intervalo. 12+",
+    "venue": "Teatro Ademir Rosa (CIC)",
+    "area": "Agronômica",
+    "why": "Balé clássico com música de Tchaikovsky, pela companhia dirigida por Viktor Ishchuk. Segundo a divulgação, é a volta do grupo ao Brasil após dez anos.",
+    "url": "https://www.diskingressos.com.br/evento/4496/2027-02-26/sc/florianopolis/ballet-de-kiev-world-ballet-tour-apresenta-o-lago-dos-cisnes",
+    "src": "DiskIngressos (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 3,
+    "tags": [
+      "dança",
+      "balé clássico"
+    ],
+    "added": "2026-12-22T23:59",
+    "updated": "2026-12-22T23:59",
+    "free": false,
+    "inteira": "a partir de R$ 340,00",
+    "pnote": "Menor inteira, na plateia C. Plateia B R$ 400,00, plateia A R$ 440,00. Meia R$ 170,00 na C e R$ 200,00 na B. Taxa de 15% à parte. Fonte: DiskIngressos, 22/12/2026."
   }
 ]

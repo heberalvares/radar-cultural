@@ -35,6 +35,8 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Evento novo: `added` e `updated` com a data e hora de São Paulo, no formato `AAAA-MM-DDTHH:MM`.
 - Evento existente: mude `updated` só se data, horário, local, preço ou situação mudou. Reescrever texto não conta.
 - `id`: minúsculas, números e hífens, com a data no fim quando for show (`franz-dudu-fileti-15-01`).
+- Sessões em dias diferentes: `time` começa com cada dia e hora, como `"Sáb 20h, dom 19h. 60 min. 14+"`. A página mostra os dois horários no resumo.
+- Preço que varia por setor: `inteira` recebe a menor inteira, como `"a partir de R$ 150,00"`, e `pnote` lista os outros setores.
 - `cat`: `Teatro`, `Show` ou `Exposição`. Exposição sem fim informado: `end: null`. Show de um dia: `end` igual a `start`.
 - Campos: `id, name, cat, start, end, time, venue, area, why, url, src, ver, base, tags, added, updated, free, inteira, pnote`. `base` é a relevância de 1 a 5. `area` é o bairro, ou `Florianópolis` se não informado.
 - Reaproveite nomes de local, bairros e tags que já existem.
