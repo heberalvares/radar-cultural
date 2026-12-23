@@ -5,5 +5,6 @@ Agenda de teatro, shows e exposições em Florianópolis.
 - `index.html`: página
 - `events.json`: lista de eventos
 - `img/`: imagens e favicon
+- `servico/`: cópia do serviço de sincronização (Cloudflare Worker e tabelas do D1). Não é publicado a partir daqui.
 
-Publicação: Settings > Pages > Deploy from a branch > `main` / `(root)`.
+As marcações e notas não ficam neste repositório.
