@@ -395,19 +395,22 @@ dialog#evDlg::backdrop,dialog#listDlg::backdrop{background:rgba(28,57,70,.4);bac
 <dialog id="syDlg" aria-labelledby="syTitle"><form class="evd syf" id="syForm" novalidate>
  <div class="top"><h2 id="syTitle">Entrar no meu perfil</h2><button type="button" class="xbtn" id="syClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <p id="syTxt"></p>
- <label for="syNome">Nome</label><input id="syNome" type="text" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false" aria-describedby="syErr">
- <label for="syCod">Código</label><input id="syCod" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="syErr">
+ <div id="syNomeBox"><label for="syNome">Nome</label><input id="syNome" type="text" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false" aria-describedby="syErr"></div>
+ <label for="syCod" id="syCodL">Código</label><p class="syd" id="syDica" hidden>Funciona como uma senha: protege seu perfil e abre suas marcações em outros aparelhos. Use pelo menos 10 caracteres.</p><input id="syCod" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="syDica syErr">
  <div id="syRep" hidden><label for="syCod2">Repita o código</label><input id="syCod2" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="syErr"></div>
  <label class="syv"><input type="checkbox" id="syVer"> Mostrar código</label>
- <p class="syn" id="syNota" hidden>Guarde bem o código: não dá para recuperar. As outras pessoas não veem suas marcações e notas, mas quem administra o radar tem acesso ao banco de dados.</p>
+ <p class="syn" id="syNota" hidden>Se esquecer o código, dá para criar outro sem perder suas marcações. As outras pessoas não veem suas marcações e notas, mas quem administra o radar tem acesso ao banco de dados.</p>
  <p class="sye" id="syErr" aria-live="polite"></p>
  <button type="submit" class="btn pri" id="syOk">Entrar</button>
+ <button type="button" class="sytroca" id="syEsq" aria-expanded="false" aria-controls="syAjuda">Esqueci meu código</button>
+ <div class="syaj" id="syAjuda" hidden><p><b>Ainda está conectado em outro aparelho?</b> Abra o radar nele, clique no seu nome, no topo, e escolha “Trocar meu código”.</p><p><b>Não está em nenhum?</b> Peça um link de recuperação a quem te convidou. Suas marcações continuam salvas.</p></div>
  <button type="button" class="sytroca" id="syTroca"></button>
 </form></dialog>
 <dialog id="cvDlg" aria-labelledby="cvTitle"><div class="evd syf">
  <div class="top"><h2 id="cvTitle">Convidar amigos</h2><button type="button" class="xbtn" id="cvClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
  <p id="cvTxt"></p>
- <div id="cvBox" hidden><label for="cvLink">Link de convite</label><input id="cvLink" type="text" readonly></div>
+ <div id="cvQuem" hidden><label for="cvSel">Perfil</label><select id="cvSel"></select></div>
+ <div id="cvBox" hidden><label for="cvLink" id="cvLinkL">Link de convite</label><input id="cvLink" type="text" readonly></div>
  <p class="sye" id="cvErr" aria-live="polite"></p>
  <button type="button" class="btn pri" id="cvOk">Criar link de convite</button>
 </div></dialog>
@@ -752,6 +755,8 @@ nav.w{padding-top:18px}
 .syf p{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:1.5}
 .syf label{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
 .syf input:not([type=checkbox]){width:100%;box-sizing:border-box;height:48px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:var(--sheet);color:var(--ink);font:500 16px/1 var(--head)}
+.syf select{width:100%;height:48px;margin:0 0 14px;padding:0 12px;border:1px solid var(--line2);border-radius:12px;background:var(--sheet);color:var(--ink);font:500 16px/1.2 var(--head)}
+.syf .syd{margin:0 0 8px;font-size:13.5px}.syaj{padding:14px 16px 2px;border-radius:12px;background:light-dark(#fdeedd,#1d434e)}.syf .syaj p{margin:0 0 12px;font-size:14px;color:var(--ink)}
 .syf .syv{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:500}.syv input{width:20px;height:20px;margin:0;accent-color:var(--act)}
 .syf .sye{margin:0 0 10px;min-height:22px;color:light-dark(#a3321c,#ffb8a6);font-weight:600;font-size:14px}
 .syf .btn.pri{width:100%;justify-content:center}
@@ -1416,7 +1421,7 @@ async function api(rota,k,corpo){
 function syUI(){
   $('syBar').hidden=!API||mode!=='local'||!convite;
   const nm=perfil?perfil.nome:'Meu perfil';
-  $('pf').innerHTML=!API?'':mode==='local'?'<button type="button" class="pfb entra" id="pfEntrar">Entrar</button>':mode!=='sync'?'':`<button type="button" class="pfb" id="pfBtn" aria-expanded="false" aria-controls="pfMenu" aria-label="Perfil: ${esc(nm)}"><span class="pfa" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span class="nm">${esc(nm)}</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="pfm" id="pfMenu" hidden>${perfil&&perfil.dono?'<button type="button" id="syConv">Convidar amigos</button>':''}<button type="button" id="sySair">Desconectar este aparelho</button></div>`;
+  $('pf').innerHTML=!API?'':mode==='local'?'<button type="button" class="pfb entra" id="pfEntrar">Entrar</button>':mode!=='sync'?'':`<button type="button" class="pfb" id="pfBtn" aria-expanded="false" aria-controls="pfMenu" aria-label="Perfil: ${esc(nm)}"><span class="pfa" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span class="nm">${esc(nm)}</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="pfm" id="pfMenu" hidden>${perfil&&perfil.dono?'<button type="button" id="syConv">Convidar amigos</button><button type="button" id="syRec">Recuperar acesso de amigo</button>':''}<button type="button" id="syCodT">Trocar meu código</button><button type="button" id="sySair">Desconectar este aparelho</button></div>`;
 }
 function setPerfil(p){if(!p)return;const mudou=!perfil||perfil.id!==p.id||perfil.nome!==p.nome||perfil.dono!==p.dono;perfil=p;guarda('radar-perfil',JSON.stringify(p));if(mudou)syUI()}
 function syncJa(ms=500){clearTimeout(syT);syT=setTimeout(sincronizar,ms)}
@@ -1465,25 +1470,43 @@ async function sair(){
   toast('Aparelho desconectado. Suas marcações continuam salvas no seu perfil.');
 }
 function limparLocal(){items={};meta=structuredClone(DEFAULT_META);lote=null;lsSet();guarda('radar-perfil',null)}
-let criando=false;
-function syModo(novo){
-  criando=novo;$('syRep').hidden=!novo;$('syNota').hidden=!novo;$('syErr').textContent='';
-  $('syTitle').textContent=novo?'Criar meu perfil':'Entrar no meu perfil';
-  $('syTxt').textContent=novo?'Escolha um nome e um código. Você vai usar os dois no celular e no computador.':convite?'Use o nome e o código que você criou.':'Use o nome e o código que você criou. Ainda não tem perfil? Peça um link de convite a quem te enviou o radar.';
+/* quatro usos da mesma janela: entrar, criar, trocar (já conectado) e recuperar (pelo link) */
+const MODOS={
+  entrar:{t:'Entrar no meu perfil',ok:'Entrar',vai:'Entrando...'},
+  criar:{t:'Criar meu perfil',ok:'Criar perfil',vai:'Criando...'},
+  trocar:{t:'Trocar meu código',ok:'Salvar código novo',vai:'Salvando...'},
+  recuperar:{t:'Criar um código novo',ok:'Salvar e entrar',vai:'Salvando...'}
+};
+let syM='entrar',recup=null;
+function syModo(m){
+  syM=m;const novo=m!=='entrar',semNome=m==='trocar'||m==='recuperar';
+  $('syNomeBox').hidden=semNome;$('syRep').hidden=$('syDica').hidden=!novo;$('syNota').hidden=m!=='criar';$('syErr').textContent='';
+  $('syTitle').textContent=MODOS[m].t;$('syOk').textContent=MODOS[m].ok;
+  $('syCodL').textContent=semNome?'Código novo':'Código';
+  $('syTxt').textContent=m==='criar'?'Escolha um nome e um código. Você vai usar os dois no celular e no computador.':
+    m==='trocar'?'Seus outros aparelhos vão pedir o código novo. Suas marcações continuam salvas.':
+    m==='recuperar'?`Olá, ${recup.nome}! Escolha um código novo para voltar ao seu perfil. Suas marcações continuam salvas.`:
+    convite?'Use o nome e o código que você criou.':'Use o nome e o código que você criou. Ainda não tem perfil? Peça um link de convite a quem te enviou o radar.';
   $('syCod').autocomplete=novo?'new-password':'current-password';
-  $('syOk').textContent=novo?'Criar perfil':'Entrar';
-  $('syTroca').hidden=!convite;$('syTroca').textContent=novo?'Já tenho perfil':'Criar um perfil novo';
+  $('syEsq').hidden=novo;$('syEsq').setAttribute('aria-expanded','false');$('syAjuda').hidden=true;
+  $('syTroca').hidden=!convite||semNome;$('syTroca').textContent=m==='criar'?'Já tenho perfil':'Criar um perfil novo';
 }
-function syAbrir(){$('syForm').reset();$('syCod').type=$('syCod2').type='password';syModo(!!convite);if(!$('syDlg').open)$('syDlg').showModal();$('syNome').focus()}
-$('syOpen').addEventListener('click',syAbrir);
-$('syTroca').addEventListener('click',()=>{syModo(!criando);$('syNome').focus()});
+const syFoco=()=>$($('syNomeBox').hidden?'syCod':'syNome').focus();
+function syAbrir(m){
+  $('syForm').reset();$('syCod').type=$('syCod2').type='password';syModo(m);
+  if(m==='trocar')$('syNome').value=perfil?.nome||'';if(m==='recuperar')$('syNome').value=recup.nome;
+  if(!$('syDlg').open)$('syDlg').showModal();syFoco();
+}
+$('syOpen').addEventListener('click',()=>syAbrir('criar'));
+$('syTroca').addEventListener('click',()=>{syModo(syM==='criar'?'entrar':'criar');syFoco()});
+$('syEsq').addEventListener('click',()=>{const a=$('syAjuda').hidden;$('syAjuda').hidden=!a;$('syEsq').setAttribute('aria-expanded',a);if(a)$('syAjuda').scrollIntoView({block:'nearest'})});
 $('syClose').addEventListener('click',()=>$('syDlg').close());
 function pfMenu(abre){const b=$('pfBtn');if(!b)return;b.setAttribute('aria-expanded',abre);$('pfMenu').hidden=!abre}
 $('pf').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='pfEntrar')syAbrir();
+  if(b.id==='pfEntrar')syAbrir(convite?'criar':'entrar');
   else if(b.id==='pfBtn')pfMenu($('pfMenu').hidden);
-  else{pfMenu(false);$('pfBtn').focus();if(b.id==='sySair')sair();else cvAbrir()}
+  else{pfMenu(false);$('pfBtn').focus();if(b.id==='sySair')sair();else if(b.id==='syCodT')syAbrir('trocar');else cvAbrir(b.id==='syRec')}
 });
 $('pf').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pfMenu')&&!$('pfMenu').hidden){pfMenu(false);$('pfBtn').focus()}});
 $('pf').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('pf').contains(e.relatedTarget))pfMenu(false)});
@@ -1492,57 +1515,93 @@ $('syVer').addEventListener('change',e=>{$('syCod').type=$('syCod2').type=e.targ
 $('syForm').addEventListener('input',()=>{$('syErr').textContent=''});
 $('syForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const nome=$('syNome').value.trim(),c=$('syCod').value.trim(),novo=criando,ok=$('syOk'),er=(t,id)=>{$('syErr').textContent=t;$(id)?.focus()};
+  const nome=$('syNome').value.trim(),c=$('syCod').value.trim(),m=syM,novo=m!=='entrar',ok=$('syOk'),er=(t,id)=>{$('syErr').textContent=t;$(id)?.focus()};
   if(!/^[a-z0-9][a-z0-9 ._-]{1,29}$/.test(nomeId(nome)))return er('Digite um nome de 2 a 30 letras ou números.','syNome');
   if(c.length<10)return er('O código precisa ter pelo menos 10 caracteres.','syCod');
   if(novo&&$('syCod2').value.trim()!==c)return er('Os dois códigos não são iguais.','syCod2');
   if(ok.getAttribute('aria-busy')==='true')return;
-  ok.setAttribute('aria-busy','true');ok.textContent=novo?'Criando...':'Entrando...';
+  ok.setAttribute('aria-busy','true');ok.textContent=MODOS[m].vai;
   try{
-    const k=await derivar(nome,c),d=await api(novo?'/criar':'/sync',k,novo?{nome,convite}:{});
+    const k=await derivar(nome,c);
+    if(m==='trocar'){
+      while(syOn)await new Promise(r=>setTimeout(r,100));
+      const d=await api('/trocar',chave,{nova:k});
+      chave=k;guarda('radar-chave',k);setPerfil(d.perfil);$('syDlg').close();syncJa(0);
+      toast('Código trocado. Nos outros aparelhos, entre com o código novo.');return;
+    }
+    const d=m==='criar'?await api('/criar',k,{nome,convite}):m==='recuperar'?await api('/redefinir',k,{nome,token:recup.token}):await api('/sync',k,{});
     /* aparelho que era de outro perfil: não mistura as marcações */
     let antes=null;try{antes=JSON.parse(le('radar-perfil')||'null')}catch{}
     if(antes&&antes.id!==d.perfil.id)limparLocal();
     guarda('radar-chave',k);guarda('radar-convite',null);convite='';
-    $('syDlg').close();setPerfil(d.perfil);await ligar(k,true);render();
-    toast(novo?`Perfil criado, ${d.perfil.nome}. No outro aparelho, use o mesmo nome e código.`:`Você entrou como ${d.perfil.nome}.`);
+    recup=null;$('syDlg').close();setPerfil(d.perfil);await ligar(k,true);render();
+    toast(m==='recuperar'?`Código novo salvo. Bom te ver de volta, ${d.perfil.nome}.`:novo?`Perfil criado, ${d.perfil.nome}. No outro aparelho, use o mesmo nome e código.`:`Você entrou como ${d.perfil.nome}.`);
   }catch(err){
-    er({codigo:'Nome ou código incorreto.',convite:'Este convite não vale mais. Peça um novo link.',nome:'Esse nome já está em uso. Escolha outro.',nome_invalido:'Esse nome não pode ser usado. Escolha outro.',espera:'Muitas tentativas. Espere 15 minutos.'}[err.cod]||'Não consegui conectar. Confira a internet e tente de novo.',err.cod==='nome'?'syNome':'');
-  }finally{ok.removeAttribute('aria-busy');ok.textContent=criando?'Criar perfil':'Entrar'}
+    er({codigo:m==='trocar'?'Este aparelho não está mais conectado. Entre de novo.':'Nome ou código incorreto.',link:'Este link já foi usado ou venceu. Peça outro a quem te enviou.',convite:'Este convite não vale mais. Peça um novo link.',nome:'Esse nome já está em uso. Escolha outro.',nome_invalido:'Esse nome não pode ser usado. Escolha outro.',espera:'Muitas tentativas. Espere 15 minutos.'}[err.cod]||'Não consegui conectar. Confira a internet e tente de novo.',err.cod==='nome'?'syNome':'');
+  }finally{ok.removeAttribute('aria-busy');ok.textContent=MODOS[syM].ok}
 });
 /* convite: o código vai depois do #, que o navegador não envia ao site */
 function lerConvite(){
+  const rc=/^#recuperar=([0-9a-f]{32})&nome=(.{1,200})$/.exec(location.hash);
+  if(rc){
+    history.replaceState(null,'',location.pathname+location.search);
+    if(le('radar-chave')){toast('Este aparelho já está conectado. Para mudar o código, clique no seu nome, no topo.');return}
+    convite=le('radar-convite')||'';
+    try{recup={token:rc[1],nome:decodeURIComponent(rc[2]).slice(0,30)}}catch{return}
+    syAbrir('recuperar');return;
+  }
   const m=/^#convite=([0-9a-f]{32})$/.exec(location.hash);
   if(m)history.replaceState(null,'',location.pathname+location.search);
   if(le('radar-chave')){if(m)toast('Você já está conectado neste aparelho.');return}
   if(m)guarda('radar-convite',m[1]);
   convite=le('radar-convite')||'';
-  if(m){syUI();syAbrir()}
+  if(m){syUI();syAbrir('criar')}
 }
-function cvAbrir(){
-  $('cvBox').hidden=true;$('cvErr').textContent='';$('cvOk').textContent='Criar link de convite';
-  $('cvTxt').textContent='Quem abrir o link pode criar um perfil próprio, separado do seu. Ele vale por 30 dias, para até 20 perfis. Criar um link novo cancela o anterior.';
+let cvRec=false,cvVez=0;
+const cvNome=()=>cvRec?'Criar link de recuperação':'Criar link de convite';
+async function cvAbrir(rec){
+  const vez=++cvVez;$('cvOk').removeAttribute('aria-busy');$('cvSel').disabled=false;$('cvLink').value='';
+  cvRec=rec;$('cvBox').hidden=$('cvQuem').hidden=true;$('cvErr').textContent='';$('cvOk').textContent=cvNome();$('cvOk').hidden=rec;
+  $('cvTitle').textContent=rec?'Recuperar acesso de amigo':'Convidar amigos';$('cvLinkL').textContent=rec?'Link de recuperação':'Link de convite';
+  $('cvTxt').textContent=rec?'Para quem esqueceu o código. Quem abrir o link entra no perfil escolhido, então confirme que o pedido veio mesmo da pessoa. Ele vale por 24 horas e só uma vez.':'Quem abrir o link pode criar um perfil próprio, separado do seu. Ele vale por 30 dias, para até 20 perfis. Criar um link novo cancela o anterior.';
   $('cvDlg').showModal();
+  if(!rec)return;
+  try{
+    const {perfis}=await api('/amigos',chave);if(vez!==cvVez)return;
+    if(!perfis.length){$('cvTxt').textContent='Nenhum amigo criou perfil ainda.';return}
+    $('cvSel').innerHTML='<option value="">Escolha a pessoa</option>'+perfis.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
+    $('cvQuem').hidden=$('cvOk').hidden=false;
+  }catch{if(vez===cvVez)$('cvErr').textContent='Não consegui abrir a lista. Confira a internet e tente de novo.'}
 }
+$('cvSel').addEventListener('change',()=>{$('cvErr').textContent='';$('cvBox').hidden=true;$('cvOk').textContent=cvNome()});
 $('cvClose').addEventListener('click',()=>$('cvDlg').close());
 $('cvOk').addEventListener('click',async()=>{
   const b=$('cvOk');
   if(!$('cvBox').hidden){
     const url=$('cvLink').value;
-    if(navigator.share&&mqCoarse.matches){try{await navigator.share({title:'Radar cultural',text:'Entre no meu radar de eventos em Florianópolis:',url})}catch{}return}
+    if(navigator.share&&mqCoarse.matches){try{await navigator.share({title:'Radar cultural',text:cvRec?'Abra este link para criar um código novo no radar:':'Entre no meu radar de eventos em Florianópolis:',url})}catch{}return}
     let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch{$('cvLink').select();try{ok=document.execCommand('copy')}catch{}}
     b.textContent=ok?'Link copiado':'Selecione o link e copie';setTimeout(()=>{if(!$('cvBox').hidden)b.textContent='Copiar link'},2500);return;
   }
   if(b.getAttribute('aria-busy')==='true')return;
-  b.setAttribute('aria-busy','true');b.textContent='Criando...';$('cvErr').textContent='';let feito=false;
+  if(cvRec&&!$('cvSel').value){$('cvErr').textContent='Escolha a pessoa.';$('cvSel').focus();return}
+  $('cvSel').disabled=true;b.setAttribute('aria-busy','true');b.textContent='Criando...';$('cvErr').textContent='';let feito=false;const vez=cvVez;
   try{
-    const d=await api('/convite',chave);
-    $('cvLink').value=location.origin+location.pathname+'#convite='+d.convite;$('cvBox').hidden=false;feito=true;
-    $('cvTxt').textContent=`Envie este link aos seus amigos. Ele vale até ${br(d.ate.slice(0,10))}, para até ${d.maximo} perfis.`;
-  }catch{$('cvErr').textContent='Não consegui criar o link. Confira a internet e tente de novo.'}
-  finally{b.removeAttribute('aria-busy');b.textContent=feito?(navigator.share&&mqCoarse.matches?'Enviar link':'Copiar link'):'Criar link de convite'}
+    const base=location.origin+location.pathname;
+    if(cvRec){
+      const d=await api('/recuperar',chave,{perfil:$('cvSel').value});if(vez!==cvVez)return;
+      $('cvLink').value=base+'#recuperar='+d.token+'&nome='+encodeURIComponent(d.nome);
+      $('cvTxt').textContent=`Envie este link só para ${d.nome}. Ele vale por 24 horas e só uma vez.`;
+    }else{
+      const d=await api('/convite',chave);if(vez!==cvVez)return;
+      $('cvLink').value=base+'#convite='+d.convite;
+      $('cvTxt').textContent=`Envie este link aos seus amigos. Ele vale até ${br(d.ate.slice(0,10))}, para até ${d.maximo} perfis.`;
+    }
+    $('cvBox').hidden=false;feito=true;
+  }catch{if(vez===cvVez)$('cvErr').textContent='Não consegui criar o link. Confira a internet e tente de novo.'}
+  finally{if(vez===cvVez){$('cvSel').disabled=false;b.removeAttribute('aria-busy');b.textContent=feito?(navigator.share&&mqCoarse.matches?'Enviar link':'Copiar link'):cvNome()}}
 });
-addEventListener('hashchange',()=>{if(mode!=='db'&&/^#convite=/.test(location.hash))lerConvite()});
+addEventListener('hashchange',()=>{if(mode!=='db'&&/^#(convite|recuperar)=/.test(location.hash))lerConvite()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncJa(100)});
 addEventListener('online',()=>syncJa(100));
 setInterval(()=>{if(document.visibilityState==='visible')syncJa(0)},60000);
