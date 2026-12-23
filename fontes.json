@@ -6,7 +6,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": ""
+    "nota": "Em 23/12/2026 a página de programação não foi liberada para leitura. Foram lidas a página inicial e a do Teatro Ademir Rosa (cultura.sc.gov.br/espacos/tar-teatro-ademir-rosa), que só mostrava dezembro."
   },
   {
     "nome": "Fundação Cultural Badesc",
@@ -15,7 +15,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": "Não respondeu a acesso direto em 22/12/2026; tentar pela leitura de páginas ou navegador."
+    "nota": "Não respondeu a acesso direto em 22/12/2026; tentar pela leitura de páginas ou navegador. Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo."
   },
   {
     "nome": "SeCArte / UFSC",
@@ -24,7 +24,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": ""
+    "nota": "Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo."
   },
   {
     "nome": "Sesc SC",
@@ -51,7 +51,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": ""
+    "nota": "Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo. A versão em inglês abriu, mas só trazia eventos de março de 2026."
   },
   {
     "nome": "Guia Floripa, shows",
@@ -60,7 +60,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": ""
+    "nota": "Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo."
   },
   {
     "nome": "Guia Floripa, exposições",
@@ -69,7 +69,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": ""
+    "nota": "Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo."
   },
   {
     "nome": "Pensa no Evento (Franz Cabaret e outros)",
@@ -77,8 +77,8 @@
     "tipo": "venda",
     "situacao": "ativa",
     "desde": "2026-12-22",
-    "visita": null,
-    "nota": "Os preços só aparecem em navegador."
+    "visita": "2026-12-23",
+    "nota": "Os preços só aparecem em navegador. Agenda do Franz: pensanoevento.com.br/locais/541/franz-cabaret."
   },
   {
     "nome": "Meaple, John Bull Floripa",
@@ -87,7 +87,7 @@
     "situacao": "ativa",
     "desde": "2026-12-22",
     "visita": null,
-    "nota": "Endereço deduzido do link de um evento; confirmar na primeira visita. Os preços só aparecem em navegador."
+    "nota": "Endereço deduzido do link de um evento; confirmar na primeira visita. Os preços só aparecem em navegador. Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo."
   },
   {
     "nome": "Sympla, Florianópolis",
@@ -95,8 +95,8 @@
     "tipo": "venda",
     "situacao": "ativa",
     "desde": "2026-12-22",
-    "visita": null,
-    "nota": "As páginas bileto.sympla.com.br só carregam em navegador."
+    "visita": "2026-12-23",
+    "nota": "As páginas bileto.sympla.com.br só carregam em navegador. Categoria teatro lida em 23/12/2026: só humor e stand-up."
   },
   {
     "nome": "Blueticket",
@@ -131,8 +131,8 @@
     "tipo": "imprensa",
     "situacao": "ativa",
     "desde": "2026-12-22",
-    "visita": null,
-    "nota": ""
+    "visita": "2026-12-23",
+    "nota": "Publica a agenda semanal da FCC e a do John Bull."
   },
   {
     "nome": "NSC Total",
@@ -176,8 +176,8 @@
     "tipo": "agregador",
     "situacao": "ativa",
     "desde": "2026-12-22",
-    "visita": null,
-    "nota": ""
+    "visita": "2026-12-23",
+    "nota": "Página da cidade: songkick.com/metro-areas/27059-brazil-florianopolis. Mistura festas do P12: filtrar."
   },
   {
     "nome": "Bandsintown",
@@ -249,6 +249,24 @@
     "situacao": "ativa",
     "desde": "2026-12-23",
     "visita": "2026-12-23",
-    "nota": "Lista por data de todas as casas. Mistura restaurantes: filtrar."
+    "nota": "Lista por data de todas as casas. Mistura restaurantes: filtrar. Em 23/12/2026 a leitura automática não foi liberada para este endereço; tentar de novo."
+  },
+  {
+    "nome": "Rifferama, agenda de shows de SC",
+    "url": "https://rifferama.com/agenda-de-shows-e-eventos-em-santa-catarina/",
+    "tipo": "imprensa",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Agenda estadual de shows por data, com link de venda. Não traz horário nem preço. Ignorar festas do P12."
+  },
+  {
+    "nome": "Garden Family & Friends",
+    "url": "https://www.pensanoevento.com.br/locais/487/garden-family-and-friends",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Casa no Campeche com samba, pagode e rap acústico. Ignorar festas. Os preços só aparecem em navegador."
   }
 ]
