@@ -4,7 +4,7 @@
 // e o banco guarda apenas o resumo (SHA-256) dessa chave.
 const ORIGEM = 'https://heberalvares.github.io';
 const MAX_ERROS = 10, JANELA = 15 * 60 * 1000, MAX_ITENS = 500, MAX_BYTES = 300000;
-const CONVITE_USOS = 20, CONVITE_DIAS = 30, RECUPERA_HORAS = 24;
+const CONVITE_USOS = 20, CONVITE_DIAS = 30;
 const DECISOES = ['', 'vou', 'talvez', 'nao', 'fui'];
 
 const cab = { 'Access-Control-Allow-Origin': ORIGEM, 'Vary': 'Origin', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -55,24 +55,8 @@ const sorteia = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b
 /* quem está conectado troca o próprio código; os outros aparelhos dele precisam entrar de novo */
 async function trocar(env, p, c) {
   if (!/^[0-9a-f]{64}$/.test(c.nova || '')) return json({ erro: 'codigo_novo' }, 400);
-  await env.DB.batch([
-    env.DB.prepare('UPDATE perfis SET acesso = ?1 WHERE id = ?2').bind(await resumo(c.nova), p.id),
-    env.DB.prepare('DELETE FROM recuperacoes WHERE perfil = ?').bind(p.id)
-  ]);
+  await env.DB.prepare('UPDATE perfis SET acesso = ?1 WHERE id = ?2').bind(await resumo(c.nova), p.id).run();
   return json({ perfil: publico(p) });
-}
-
-async function amigos(env) {
-  const r = await env.DB.prepare('SELECT id, nome FROM perfis WHERE dono = 0 ORDER BY nome_id').all();
-  return json({ perfis: r.results });
-}
-
-async function recuperar(env, c) {
-  const p = await env.DB.prepare('SELECT id, nome FROM perfis WHERE id = ? AND dono = 0').bind(String(c.perfil || '')).first();
-  if (!p) return json({ erro: 'perfil' }, 404);
-  const token = sorteia(), ate = Date.now() + RECUPERA_HORAS * 36e5;
-  await env.DB.prepare('INSERT INTO recuperacoes (perfil, resumo, ate) VALUES (?1, ?2, ?3) ON CONFLICT(perfil) DO UPDATE SET resumo = ?2, ate = ?3').bind(p.id, await resumo('recuperar:' + token), ate).run();
-  return json({ token, nome: p.nome, ate: new Date(ate).toISOString() });
 }
 
 /* 20 letras e números, sem os que se confundem (0/O, 1/I/L) */
@@ -90,29 +74,18 @@ async function usarReserva(env, h, nid, texto) {
   if (!p) return null;
   await env.DB.batch([
     env.DB.prepare('UPDATE perfis SET acesso = ?1 WHERE id = ?2 AND EXISTS (SELECT 1 FROM reservas WHERE perfil = ?2 AND resumo = ?3)').bind(h, p.id, rs),
-    env.DB.prepare('DELETE FROM reservas WHERE perfil = ?1 AND resumo = ?2').bind(p.id, rs),
-    env.DB.prepare('DELETE FROM recuperacoes WHERE perfil = ?').bind(p.id)
+    env.DB.prepare('DELETE FROM reservas WHERE perfil = ?1 AND resumo = ?2').bind(p.id, rs)
   ]);
   const ok = await env.DB.prepare('SELECT 1 AS ok FROM perfis WHERE id = ?1 AND acesso = ?2').bind(p.id, h).first();
   return ok ? json({ perfil: publico({ ...p, reserva: 0 }) }) : null;
 }
 
-/* o nome entra na conta da chave, então precisa ser o do perfil dono do link */
+/* só a própria pessoa recupera o acesso, com a chave reserva; o nome entra na conta da chave */
 async function redefinir(env, h, c) {
-  const nid = nomeId(typeof c.nome === 'string' ? c.nome : ''), agora = Date.now();
+  const nid = nomeId(typeof c.nome === 'string' ? c.nome : '');
   const ja = await env.DB.prepare('SELECT id, nome, dono FROM perfis WHERE acesso = ?1 AND nome_id = ?2').bind(h, nid).first();
   if (ja) return json({ perfil: publico(ja) });
-  if (typeof c.reserva === 'string') return usarReserva(env, h, nid, c.reserva);
-  const rs = await resumo('recuperar:' + (typeof c.token === 'string' ? c.token : ''));
-  const p = await env.DB.prepare('SELECT p.id, p.nome, p.dono FROM recuperacoes r JOIN perfis p ON p.id = r.perfil WHERE r.resumo = ?1 AND r.ate > ?2 AND p.nome_id = ?3').bind(rs, agora, nid).first();
-  if (!p) return null;
-  await env.DB.batch([
-    env.DB.prepare('UPDATE perfis SET acesso = ?1 WHERE id = ?2 AND EXISTS (SELECT 1 FROM recuperacoes WHERE perfil = ?2 AND resumo = ?3 AND ate > ?4)').bind(h, p.id, rs, agora),
-    env.DB.prepare('DELETE FROM recuperacoes WHERE perfil = ?1 AND resumo = ?2').bind(p.id, rs)
-  ]);
-  /* dois pedidos ao mesmo tempo: só o primeiro vale */
-  const ok = await env.DB.prepare('SELECT 1 AS ok FROM perfis WHERE id = ?1 AND acesso = ?2').bind(p.id, h).first();
-  return ok ? json({ perfil: publico(p) }) : null;
+  return typeof c.reserva === 'string' ? usarReserva(env, h, nid, c.reserva) : null;
 }
 
 async function convidar(env) {
@@ -145,7 +118,7 @@ export default {
     if (req.headers.get('Origin') !== ORIGEM) return json({ erro: 'origem' }, 403);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cab, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' } });
     const rota = new URL(req.url).pathname;
-    if (req.method !== 'POST' || !['/criar', '/sync', '/convite', '/trocar', '/amigos', '/recuperar', '/redefinir', '/reserva'].includes(rota)) return json({ erro: 'rota' }, 404);
+    if (req.method !== 'POST' || !['/criar', '/sync', '/convite', '/trocar', '/redefinir', '/reserva'].includes(rota)) return json({ erro: 'rota' }, 404);
     try {
       const chave = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get('Authorization') || '')?.[1];
       if (!chave) return json({ erro: 'codigo' }, 401);
@@ -163,17 +136,14 @@ export default {
       if (txt.length > MAX_BYTES) return json({ erro: 'tamanho' }, 413);
       const c = JSON.parse(txt || '{}') || {};
       if (rota === '/criar') return await criar(env, h, c) || await falhou('convite');
-      if (rota === '/redefinir') return await redefinir(env, h, c) || await falhou('link');
+      if (rota === '/redefinir') return await redefinir(env, h, c) || await falhou('reserva');
 
       const p = await env.DB.prepare('SELECT id, nome, dono, EXISTS (SELECT 1 FROM reservas r WHERE r.perfil = perfis.id) AS reserva FROM perfis WHERE acesso = ?').bind(h).first();
       if (!p) return await falhou('codigo');
       if (t) await env.DB.prepare('DELETE FROM tentativas WHERE ip = ?').bind(ip).run();
       if (rota === '/trocar') return await trocar(env, p, c);
       if (rota === '/reserva') return await reservar(env, p);
-      if (rota !== '/sync') {
-        if (!p.dono) return json({ erro: 'dono' }, 403);
-        return rota === '/convite' ? await convidar(env) : rota === '/amigos' ? await amigos(env) : await recuperar(env, c);
-      }
+      if (rota === '/convite') return p.dono ? await convidar(env) : json({ erro: 'dono' }, 403);
       return await sincronizar(env, p, c);
     } catch (e) {
       console.error(e);
