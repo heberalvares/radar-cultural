@@ -1,6 +1,6 @@
 # Como atualizar os eventos do radar
 
-Só três coisas mudam em uma atualização: `events.json`, `status.json` e, se necessário, `img/`. Nunca altere `index.html`, `servico/` ou `ferramentas/`.
+Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, se necessário, `img/`. Nunca altere `index.html`, `servico/` ou `ferramentas/`.
 
 ## O que entra
 - Eventos presenciais em Florianópolis de **teatro, shows e exposições**. Vizinhas (São José, Palhoça) só para atração de destaque.
@@ -11,6 +11,16 @@ Só três coisas mudam em uma atualização: `events.json`, `status.json` e, se 
 1. **Fontes de partida:** cultura.sc.gov.br/programacao (todas as páginas), fundacaoculturalbadesc.com/agenda, guiafloripa.com.br/agenda (teatro e espetáculos, shows, exposições), secarte.ufsc.br.
 2. **Casas e venda:** Pensa no Evento (Franz Cabaret, John Bull), Sympla, Blueticket, Meaple, Articket, Shotgun, Livepass, Ticketmaster, Célula Showcase, Bugio, Sesc SC, Arena Opus, Stage Music Park, Museu Victor Meirelles, Fundação Hassis, Biblioteca Pública de SC, Museu de Florianópolis.
 3. **Imprensa e agregadores:** De Olho na Ilha, NSC Total, TocaOnde, Songkick, Bandsintown.
+
+## Fontes novas
+`fontes.json` é o cadastro de fontes e cresce com o tempo. As listas acima são o ponto de partida.
+- Em toda rodada, procure pelo menos uma fonte que ainda não esteja no cadastro: site ou agenda de teatro, centro cultural, museu, galeria, casa de show, grupo de teatro, universidade, prefeitura, produtora, bilheteria ou veículo local. Comece por teatro.
+- Caminhos: o local de um evento encontrado, links de agenda nas páginas visitadas, buscas por bairro ou por tipo de espaço.
+- Só entra fonte que você abriu, que publica eventos presenciais da Grande Florianópolis e que teve programação nos últimos 6 meses. Use o endereço da página de agenda, não a página inicial, quando houver.
+- Não entram: sites que exigem login, redes sociais, cópias de outros agregadores e páginas suspeitas.
+- Campos: `nome, url, tipo, situacao, desde, visita, nota`. `tipo`: `oficial`, `venda`, `imprensa` ou `agregador`. `desde` é a data de entrada e `visita`, a última vez em que abriu e foi lida.
+- Fonte que falhar em três rodadas seguidas ou parar de publicar vira `situacao: "pausada"`, com o motivo em `nota`. Nunca apague. Teste as pausadas uma vez por mês.
+- Rodízio: visite as fontes ativas com `visita` mais antiga primeiro, sem deixar nenhuma mais de 7 dias sem leitura.
 
 ## Regras de verificação
 - Abra a página de cada evento novo antes de incluir. Resultado de busca não basta.

@@ -1,0 +1,191 @@
+[
+  {
+    "nome": "Fundação Catarinense de Cultura (CIC, TAC, MASC, MIS)",
+    "url": "https://www.cultura.sc.gov.br/programacao",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Fundação Cultural Badesc",
+    "url": "https://fundacaoculturalbadesc.com/agenda/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Não respondeu a acesso direto em 22/12/2026; tentar pela leitura de páginas ou navegador."
+  },
+  {
+    "nome": "SeCArte / UFSC",
+    "url": "https://secarte.ufsc.br/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Sesc SC",
+    "url": "https://www.sesc-sc.com.br/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Maratona Cultural",
+    "url": "https://www.maratonacultural.com/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Evento anual."
+  },
+  {
+    "nome": "Guia Floripa, teatro e espetáculos",
+    "url": "https://guiafloripa.com.br/agenda/teatro-e-espetaculos",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Guia Floripa, shows",
+    "url": "https://guiafloripa.com.br/agenda/shows",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Guia Floripa, exposições",
+    "url": "https://guiafloripa.com.br/agenda/exposicoes",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Pensa no Evento (Franz Cabaret e outros)",
+    "url": "https://www.pensanoevento.com.br/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Meaple, John Bull Floripa",
+    "url": "https://meaple.com.br/johnbullfloripa",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Endereço deduzido do link de um evento; confirmar na primeira visita."
+  },
+  {
+    "nome": "Sympla, Florianópolis",
+    "url": "https://www.sympla.com.br/eventos/florianopolis-sc",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Blueticket",
+    "url": "https://www.blueticket.com.br/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Articket",
+    "url": "https://articket.com.br/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Shotgun",
+    "url": "https://shotgun.live/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Limita acessos automáticos."
+  },
+  {
+    "nome": "De Olho na Ilha",
+    "url": "https://www.deolhonailha.com.br/",
+    "tipo": "imprensa",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "NSC Total",
+    "url": "https://www.nsctotal.com.br/",
+    "tipo": "imprensa",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Acontecendo Aqui",
+    "url": "https://acontecendoaqui.com.br/",
+    "tipo": "imprensa",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Baladas Floripa",
+    "url": "https://baladasfloripa.com.br/",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Só shows; ignorar festas."
+  },
+  {
+    "nome": "TocaOnde",
+    "url": "https://tocaonde.com.br/",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Recusa acesso direto."
+  },
+  {
+    "nome": "Songkick",
+    "url": "https://www.songkick.com/",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": ""
+  },
+  {
+    "nome": "Bandsintown",
+    "url": "https://www.bandsintown.com/",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-22",
+    "visita": null,
+    "nota": "Recusa acesso direto."
+  }
+]

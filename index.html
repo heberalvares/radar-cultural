@@ -1580,7 +1580,7 @@ function restore(d){
 async function start(hot){
   restore(hot);
   try{const r=await fetch('events.json',{cache:'no-store'});EV=await r.json()}catch(err){$('out').innerHTML='<div class="empty">Não consegui carregar a lista de eventos. Recarregue a página.</div>';return}
-  fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.conferido))$('confTxt').textContent=`Agenda conferida em ${br(d.conferido)}.`;if(d.curadoria)$('curTxt').textContent=d.curadoria}).catch(()=>{});
+  fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.conferido))$('confTxt').textContent=daysBetween(d.conferido,todayStr())>2?`Atenção: a agenda não é conferida desde ${br(d.conferido)}.`:`Agenda conferida em ${br(d.conferido)}.`;if(d.curadoria)$('curTxt').textContent=d.curadoria}).catch(()=>{});
   buildCV();renderVenues();initSk();syncControls();render();connect();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

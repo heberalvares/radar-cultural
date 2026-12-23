@@ -53,8 +53,26 @@ if sumiu: err.append(f'eventos apagados: {sorted(sumiu)}')
 if not data(st.get('conferido')): err.append('status.json: conferido inválido')
 if not isinstance(st.get('curadoria'), str) or not 20 < len(st['curadoria']) < 400 or '\u2014' in st['curadoria']: err.append('status.json: curadoria inválida')
 mud = [l[3:] for l in git('status', '--porcelain', '-uall').splitlines()] + git('diff', '--name-only', 'origin/main', 'HEAD').split()
-fora = sorted({m for m in mud if m not in ('events.json', 'status.json') and not m.startswith('img/')})
+fora = sorted({m for m in mud if m not in ('events.json', 'status.json', 'fontes.json') and not m.startswith('img/')})
 if fora and '--manutencao' not in sys.argv: err.append(f'arquivos que não podem mudar: {fora}')
+try:
+    fo = json.loads((R / 'fontes.json').read_text('utf-8')); vu = set()
+    try: fv = {f['url'] for f in json.loads(git('show', 'origin/main:fontes.json'))}
+    except subprocess.CalledProcessError: fv = set()
+    for f in fo:
+        n = f.get('nome', '?'); y = lambda m: err.append(f'fonte {n}: {m}')
+        if set(f) != {'nome', 'url', 'tipo', 'situacao', 'desde', 'visita', 'nota'}: y('campos errados')
+        if not re.match(r'https?://[^\s]+$', str(f.get('url'))) or 'utm_' in str(f.get('url')): y('link inválido')
+        if f.get('url') in vu: y('link repetido')
+        vu.add(f.get('url'))
+        if f.get('tipo') not in ('oficial', 'venda', 'imprensa', 'agregador'): y('tipo inválido')
+        if f.get('situacao') not in ('ativa', 'pausada'): y('situacao inválida')
+        if not data(f.get('desde')) or not (f.get('visita') is None or data(f['visita'])): y('data inválida')
+        if f.get('url') not in fv and fv and not f.get('visita'): y('fonte nova sem visita')
+        if re.search('[\u2014\u2015]', json.dumps(f, ensure_ascii=False)): y('tem travessão longo')
+    if len(fo) < len(fv): err.append('fontes apagadas')
+except Exception as e:
+    err.append(f'fontes.json inválido: {e}')
 if err: print('REPROVADO'); print('\n'.join('- ' + m for m in err)); sys.exit(1)
 nov = [i for i in ids if i not in old]; alt = [e['id'] for e in ev if e['id'] in old and e != old[e['id']]]
 print(f'APROVADO: {len(ev)} eventos, {len(nov)} novos, {len(alt)} alterados')
