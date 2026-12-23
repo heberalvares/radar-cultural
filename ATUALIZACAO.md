@@ -7,6 +7,8 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Ficam de fora: festas de clube, baladas em Jurerê, música eletrônica de festa, programação de shopping, stand-up de bar, cursos, palestras, feiras e eventos infantis genéricos.
 - Exceção: evento que o dono enviou por link entra e fica, mesmo fora do critério (ex.: Trip to Deep, Réveillon Bosque, Museu das Ilusões). A exceção vale só para o evento enviado, não para o gênero.
 - Teatro é a categoria mais vazia: procure sempre (CIC/Teatro Ademir Rosa, TAC, Teatro Pedro Ivo, Teatro da UFSC, Sesc Prainha, Casa Vermelha, grupos locais).
+- Em toda rodada, comece pelas fontes de `fontes.json` cuja nota começa com "Teatro.". No CIC e no TAC, leia o mês atual e os seis seguintes com `?iccaldate=AAAA-M-1`.
+- Humor em teatro (CIC, Pedro Ivo, TAC) entra como `Teatro`. Humor em bar, clube de comédia ou centro de convenções fica de fora.
 
 ## Onde procurar
 1. **Fontes de partida:** cultura.sc.gov.br/programacao (todas as páginas), fundacaoculturalbadesc.com/agenda, guiafloripa.com.br/agenda (teatro e espetáculos, shows, exposições), secarte.ufsc.br.

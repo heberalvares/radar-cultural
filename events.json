@@ -2448,5 +2448,101 @@
     "free": false,
     "added": "2026-12-23T08:13",
     "updated": "2026-12-23T08:13"
+  },
+  {
+    "id": "nao-me-entrego-nao-othon-bastos-30-01",
+    "name": "Não me entrego, não!, com Othon Bastos",
+    "cat": "Teatro",
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "time": "Sáb 19h, dom 19h. 12+",
+    "venue": "Teatro Ademir Rosa (CIC)",
+    "area": "Agronômica",
+    "why": "Primeiro monólogo de Othon Bastos, escrito e dirigido por Flávio Marinho, com participação de Marta Paret. O ator repassa a própria carreira, do teatro de resistência ao Corisco de \"Deus e o diabo na terra do sol\".",
+    "url": "https://www.blueticket.com.br/evento/42497/nao-me-entrego-nao-com-othon-bastos",
+    "src": "Blueticket (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 5,
+    "tags": [
+      "teatro",
+      "monólogo"
+    ],
+    "added": "2026-12-23T08:41",
+    "updated": "2026-12-23T08:41",
+    "free": false,
+    "inteira": "a partir de R$ 154,00",
+    "pnote": "Menor inteira, na plateia alta. Plateia baixa R$ 220,00, plateia VIP R$ 242,00. Meia pela metade. Valores da legenda do mapa de assentos da sessão de sábado. Visto em 23/12/2026."
+  },
+  {
+    "id": "marco-luque-e-disso-que-eu-to-falando-24-01",
+    "name": "É disso que eu tô falando, com Marco Luque",
+    "cat": "Teatro",
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "time": "Portas 19h, espetáculo 20h. 80 min. 14+",
+    "venue": "Teatro Ademir Rosa (CIC)",
+    "area": "Agronômica",
+    "why": "Comédia de personagens, com criação e direção de Marco Luque e Guilherme Rocha. Reúne Jackson Faive, Mustafary, Mary Help e Silas Simplesmente em histórias que se juntam no ato final.",
+    "url": "https://www.blueticket.com.br/evento/42404/e-disso-que-eu-to-falando-com-marco-luque",
+    "src": "Blueticket (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 3,
+    "tags": [
+      "teatro",
+      "comédia"
+    ],
+    "added": "2026-12-23T08:41",
+    "updated": "2026-12-23T08:41",
+    "free": false,
+    "inteira": "a partir de R$ 88,00",
+    "pnote": "Menor inteira, na plateia alta. Plateia baixa R$ 110,00, plateia VIP R$ 154,00. Meia pela metade. Valores da legenda do mapa de assentos. Visto em 23/12/2026."
+  },
+  {
+    "id": "dra-rosangela-como-ser-toxica-23-01",
+    "name": "Como ser tóxica e influenciar pessoas, com Dra. Rosângela",
+    "cat": "Teatro",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "time": "18h. 70 min. Livre",
+    "venue": "Teatro Governador Pedro Ivo",
+    "area": "Florianópolis",
+    "why": "Comédia com a terapeuta Dra. Rosângela, personagem do humorista Índio Behn. Ela dá conselhos ruins sobre relacionamentos, com música e participação da plateia.",
+    "url": "https://bileto.sympla.com.br/event/131449",
+    "src": "Sympla (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 2,
+    "tags": [
+      "teatro",
+      "comédia"
+    ],
+    "added": "2026-12-23T08:41",
+    "updated": "2026-12-23T08:41",
+    "free": false,
+    "inteira": "a partir de R$ 100,00",
+    "pnote": "Menor inteira, nas frisas e no mezanino. Plateia R$ 120,00, plateia VIP R$ 140,00. Meia pela metade. Visto em 23/12/2026."
+  },
+  {
+    "id": "fabio-rabin-novo-show-17-01",
+    "name": "Novo show de Fábio Rabin",
+    "cat": "Teatro",
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "time": "Portas 19h, espetáculo 19h30. 90 min. 16+",
+    "venue": "Teatro Governador Pedro Ivo",
+    "area": "Florianópolis",
+    "why": "Sétimo solo de humor de Fábio Rabin. O tema é o reencontro com a filha, que virou pré-adolescente enquanto ele viajava com shows.",
+    "url": "https://www.blueticket.com.br/evento/42466/novo-show-de-fabio-rabin-2027",
+    "src": "Blueticket (venda de ingressos)",
+    "ver": "imprensa",
+    "base": 2,
+    "tags": [
+      "comédia",
+      "stand-up"
+    ],
+    "added": "2026-12-23T08:41",
+    "updated": "2026-12-23T08:41",
+    "free": false,
+    "inteira": "a partir de R$ 88,00",
+    "pnote": "Menor inteira, no mezanino, já com a taxa de 10%. Meia no mezanino R$ 40,00 e na plateia R$ 50,00, mais a taxa. Visto em 23/12/2026."
   }
 ]

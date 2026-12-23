@@ -268,5 +268,77 @@
     "desde": "2026-12-23",
     "visita": "2026-12-23",
     "nota": "Casa no Campeche com samba, pagode e rap acústico. Ignorar festas. Os preços só aparecem em navegador."
+  },
+  {
+    "nome": "Blueticket, teatros",
+    "url": "https://www.blueticket.com.br/teatros",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Seção separada da de shows. A lista só aparece em navegador e mistura cidades: filtrar por Florianópolis. Preço no botão \"?\" do mapa de assentos."
+  },
+  {
+    "nome": "C5 Produções",
+    "url": "https://www.c5producoes.com.br/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Produtora de Florianópolis que traz peças e humor ao CIC e ao Pedro Ivo. A página de cada peça traz release, duração e classificação."
+  },
+  {
+    "nome": "CIC, calendário mensal",
+    "url": "https://www.cultura.sc.gov.br/espacos/cic",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Inclui o Teatro Ademir Rosa. Acrescentar ?iccaldate=AAAA-M-1 para ver cada mês à frente. A página geral de programação ignora esse filtro."
+  },
+  {
+    "nome": "TAC, calendário mensal",
+    "url": "https://www.cultura.sc.gov.br/espacos/tac",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Acrescentar ?iccaldate=AAAA-M-1 para ver cada mês. Em 23/12/2026, janeiro a junho de 2027 estavam vazios."
+  },
+  {
+    "nome": "DiskIngressos, busca por Florianópolis",
+    "url": "https://www.diskingressos.com.br/busca/florianopolis",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Lista as peças à venda no CIC e no Pedro Ivo."
+  },
+  {
+    "nome": "Sympla, teatro em Florianópolis",
+    "url": "https://www.sympla.com.br/eventos?city=florianopolis-sc&cl=teatro",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Abrir em navegador. Mistura stand-up de bar, que fica de fora."
+  },
+  {
+    "nome": "Sesc SC, programação dos teatros",
+    "url": "https://www.sesc-sc.com.br/agenda/apresentacao/programacao-dos-teatros-do-sesc-santa-catarina?u=25",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Teatro. Ler o trecho do Teatro Sesc Prainha, com entrada gratuita. Em 23/12/2026 ainda não havia peças de 2027."
+  },
+  {
+    "nome": "Floripa.com, eventos",
+    "url": "https://floripa.com/eventos/",
+    "tipo": "agregador",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Só abre em navegador. Mistura festas, que ficam de fora. Traz peças e shows gratuitos."
   }
 ]
