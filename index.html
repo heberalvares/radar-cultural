@@ -373,8 +373,8 @@ dialog#evDlg::backdrop,dialog#listDlg::backdrop{background:rgba(28,57,70,.4);bac
    <div class="fld sortsel" id="fSort"><label class="sr" for="sort">Ordenar por</label>
     <select id="sort"><option value="date">Por data</option><option value="end">Terminam primeiro</option><option value="pmin">Menor preço</option><option value="pmax">Maior preço</option><option value="name">Nome (A a Z)</option><option value="venue">Local (A a Z)</option><option value="none">Sem ordenação</option></select><svg class="ic trail"><use href="#i-chev"/></svg></div>
    <div class="vt" role="group" aria-label="Visualização">
-    <button type="button" id="vList" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Agenda</button>
-    <button type="button" id="vGrid" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Grade</button>
+    <button type="button" id="vList" aria-pressed="true" aria-label="Ver em agenda" title="Ver em agenda"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
+    <button type="button" id="vGrid" aria-pressed="false" aria-label="Ver em grade" title="Ver em grade"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></button>
    </div>
   </div>
  </div>
@@ -772,6 +772,42 @@ nav.w{padding-top:18px}
 .syf .btn.pri{width:100%;justify-content:center}
 #syFoot button{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.rot,.rw{transition:none}}
+/* ---------- grade ---------- */
+.gs+.gs{margin-top:64px}
+.gr .cg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:36px 24px}
+.gz .ph{aspect-ratio:4/3}
+.gz .gt{margin-top:12px;gap:5px}
+.gz h3{margin:7px 0 2px}
+.gz .gp{margin-top:auto;padding-top:8px}
+.dcv{position:absolute;z-index:3;left:10px;bottom:10px;display:flex;align-items:baseline;gap:5px;padding:6px 11px 7px;border-radius:10px;background:#fffaf7;color:#1c3946;font-size:13px;font-weight:700;line-height:1}
+.dcv b{font-size:22px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sybar{margin-bottom:32px}
+.vt button,.vt button:first-child{width:46px;padding:0;justify-content:center}
+.vt button .ic{width:18px;height:18px}
+/* ---------- rodapé: tudo nas mesmas três colunas ---------- */
+footer .w{padding-top:0;padding-bottom:0}
+footer .ftop,footer .cols,footer .fend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;align-items:start}
+footer .ftop{align-items:center;padding-bottom:32px}
+footer .fbrand{grid-column:1/3;justify-self:start}
+footer .ftag{max-width:none;line-height:1.55}
+footer .cols{padding:36px 0 40px}
+footer h2{margin:0 0 16px;line-height:1.3}
+footer .vl{gap:16px}
+footer .vl li{gap:6px}
+footer .cols p{margin:0 0 12px}footer .cols p:last-child{margin:0}
+footer .src+p{margin-top:14px!important}
+footer .src a{padding:0 12px}
+footer .fend{align-items:center;padding-top:12px;font-size:13px}
+footer .fend a,#syFoot button{padding:0}
+footer .fend a{justify-self:start;grid-column:3}
+@media(max-width:900px){
+footer .ftop,footer .cols,footer .fend{grid-template-columns:minmax(0,1fr)}
+footer .fbrand,footer .fend a{grid-column:auto}
+footer .ftop{gap:16px}footer .fend{gap:4px;padding-top:18px}
+#syFoot:empty{display:none}
+}
+@media(max-width:640px){.gs+.gs{margin-top:48px}.gr .cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.gz .mt{font-size:13.5px}.gz .tl>span,.gz .tg{padding:2px 7px;font-size:12px}.gz .bmk{top:4px;right:4px}.dcv{left:8px;bottom:8px;padding:5px 9px 6px}.dcv b{font-size:19px}.gz .falta{left:8px;bottom:8px;padding:4px 8px;font-size:12px}}
+@media(max-width:374px){.rside .vt{flex:none}}
 </style>
 
 <footer><div class="w">
@@ -789,21 +825,27 @@ nav.w{padding-top:18px}
    </ul>
   </div>
   <div>
-   <h2>Fontes de partida</h2>
+   <h2>Principais fontes</h2>
    <ul class="src">
-    <li><a href="https://www.cultura.sc.gov.br/" target="_blank" rel="noopener">Fundação Catarinense de Cultura</a></li>
+    <li><a href="https://www.cultura.sc.gov.br/programacao" target="_blank" rel="noopener">Fundação Catarinense de Cultura</a></li>
     <li><a href="https://fundacaoculturalbadesc.com/agenda/" target="_blank" rel="noopener">Fundação Cultural Badesc</a></li>
-    <li><a href="https://guiafloripa.com.br/agenda/" target="_blank" rel="noopener">Guia Floripa</a></li>
     <li><a href="https://secarte.ufsc.br/" target="_blank" rel="noopener">SeCArte / UFSC</a></li>
+    <li><a href="https://www.sesc-sc.com.br/agenda/" target="_blank" rel="noopener">Sesc SC</a></li>
+    <li><a href="https://guiafloripa.com.br/agenda/" target="_blank" rel="noopener">Guia Floripa</a></li>
+    <li><a href="https://www.blueticket.com.br/teatros" target="_blank" rel="noopener">Blueticket</a></li>
+    <li><a href="https://www.diskingressos.com.br/busca/florianopolis" target="_blank" rel="noopener">DiskIngressos</a></li>
+    <li><a href="https://www.sympla.com.br/eventos/florianopolis-sc" target="_blank" rel="noopener">Sympla</a></li>
+    <li><a href="https://www.pensanoevento.com.br/eventos/busca?q=florianopolis" target="_blank" rel="noopener">Pensa no Evento</a></li>
    </ul>
+   <p id="fonTxt" hidden></p>
   </div>
   <div class="cur">
    <h2>Curadoria</h2>
-   <p><span id="curTxt">A programação dos teatros públicos (CIC, TAC, Pedro Ivo) para 2027 ainda não foi divulgada.</span> Ficaram de fora festas de clube, shows de balada em Jurerê, programação natalina de shopping e stand-up de bar, por serem genéricos para este recorte.</p>
+   <p><span id="curTxt">A programação de 2027 dos teatros públicos ainda é parcial.</span> Ficam de fora festas de clube, baladas em Jurerê, programação de shopping e stand-up de bar.</p>
    <p>Quando não há foto de fonte oficial, a capa é um desenho com o nome do local.</p>
   </div>
  </div>
- <div class="fend"><span><span id="confTxt">Agenda conferida em 22/12/2026.</span> Suas marcações e notas são só suas.</span><span id="syFoot"></span><a href="#">Voltar ao topo</a></div>
+ <div class="fend"><span><span id="confTxt">Agenda conferida diariamente.</span> Suas marcações são só suas.</span><span id="syFoot"></span><a href="#">Voltar ao topo</a></div>
 </div></footer>
 </div>
 
@@ -981,37 +1023,12 @@ function priceHtml(e,full){
   if(e.inteira)return `<p class="m">${ic('tag')}<span>Inteira <b class="pval">${esc(e.inteira)}</b>${full&&e.pnote?'. '+esc(e.pnote):''}</span></p>`;
   return `<p class="m">${ic('tag')}<span class="pnone">Inteira: valor não encontrado</span></p>`;
 }
-function priceShort(e){
-  if(e.free)return '';
-  if(e.inteira)return `Inteira <b class="pval">${esc(e.inteira)}</b>`;
-  return '';
-}
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
 const wdOf=s=>WD[new Date(s+'T12:00:00').getDay()];
 const curYear=()=>String(new Date().getFullYear());
 const dmy=s=>{const a=dm(s);return `${a.d} ${a.m}${a.y!==curYear()?' '+a.y:''}`};
 /* data curta do card: dia da semana nos eventos de um dia, "Em cartaz até" nas mostras em curso */
-function cardDate(e){
-  const t=todayStr(),s=e.start,en=e.end;
-  if(s&&s===en)return cap(wdOf(s))+', '+dmy(s);
-  if(en&&(!s||s<=t))return 'Em cartaz até '+dmy(en);
-  if(s&&en){const a=dm(s),b=dm(en);
-    if(a.y===b.y&&a.m===b.m)return `${a.d} a ${dmy(en)}`;
-    if(a.y===b.y)return `${a.d} ${a.m} a ${dmy(en)}`;
-    return `${a.d} ${a.m} ${a.y} a ${b.d} ${b.m} ${b.y}`}
-  if(s)return 'Em cartaz desde '+dmy(s);
-  return 'Em cartaz';
-}
 /* horário curto: primeira frase útil; o texto completo fica no title e no detalhe */
-function cardTime(e){
-  const full=(e.time||'').trim();
-  if(!full)return {t:'Horário não informado',full:''};
-  if(/^(a confirmar|horário a confirmar)$/i.test(full))return {t:'Horário a confirmar',full};
-  const single=!!e.start&&e.start===e.end;
-  let parts=full.split(/\.\s+(?=[A-ZÀ-Ú0-9])/).map(x=>x.replace(/\.$/,'').trim()).filter(Boolean);
-  if(!single){const k=parts.filter(x=>!/^abertura\b/i.test(x));if(k.length)parts=k}
-  return {t:parts[0]||full,full};
-}
 function tagsHtml(e,it){
   const t=todayStr(),single=!!e.start&&e.start===e.end,left=e.end?daysBetween(t,e.end):null,out=[];
   out.push(`<span class="tg t-${SLUG[e.cat]}"><i class="d"></i>${esc(e.cat)}</span>`);
@@ -1023,35 +1040,6 @@ function tagsHtml(e,it){
   const d=it&&it.decision;
   if(d==='vou'||d==='talvez'||d==='fui')out.push(`<span class="tg m-dec">${d==='vou'?'Vou':d==='talvez'?'Talvez':'Fui'}</span>`);
   return out.join('');
-}
-function card(e,idx=0){
-  const it=items[e.id]||{};
-  const tm=cardTime(e);
-  const place=e.venue+(e.area&&e.area!=='A confirmar'?', '+e.area:'');
-  const link=/^https:\/\//.test(e.url)?`<a class="go" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.src)}">${e.ver==='oficial'?'Site oficial':'Ver fonte'}<span class="ar">${ic('arrow')}</span></a>`:'';
-  const dec=decOpts(e).map(([k,l])=>`<button type="button" data-a="dec" data-v="${k}" aria-pressed="${it.decision===k}">${l}</button>`).join('');
-  const editing=openNotes.has(e.id),draft=drafts[e.id]??it.note??'',ow=openWhy.has(e.id);
-  const note=editing?`<div class="ned"><label class="sr" for="n-${esc(e.id)}">Nota</label><textarea id="n-${esc(e.id)}" data-a="draft" placeholder="Com quem ir, preço, o que conferir...">${esc(draft)}</textarea><div class="nrow"><span>${it.noteAt?'Última edição em '+br(it.noteAt.slice(0,10)):''}</span><span><button class="btn" type="button" data-a="cancel">Cancelar</button> <button class="btn pri" type="button" data-a="save">Salvar nota</button></span></div></div>`
-    :(it.note?`<div class="snote">${ic('note')}<span>${esc(it.note)}</span></div>`:'');
-  const ph=photoFor(e);
-  return `<article aria-labelledby="t-${esc(e.id)}" class="ev k-${SLUG[e.cat]}${it.follow?' fol':''}${it.decision==='nao'?' no':''}" data-id="${esc(e.id)}">
-<button type="button" class="bmk" data-a="follow" aria-pressed="${!!it.follow}" aria-label="${it.follow?'Deixar de acompanhar':'Acompanhar'}: ${esc(e.name)}" title="${it.follow?'Acompanhando':'Acompanhar'}">${ic('bm')}</button>
-   <div class="ph">${ph.src?`<img src="${esc(ph.src)}" alt="" loading="lazy"${ph.pos?` style="object-position:${esc(ph.pos)}"`:''}>`:''}${ph.ill?`<span class="ill">${esc(ph.ill)}</span>`:''}${ph.src?'':typeCover(e)}</div>
-   <div class="tx">
-    <p class="tags">${tagsHtml(e,it)}</p>
-    <h3 id="t-${esc(e.id)}">${esc(e.name)}</h3>
-    <div class="rows">
-     <p class="m when">${ic('cal')}<span class="one">${esc(cardDate(e))}</span></p>
-     <p class="m time">${ic('clock')}<span class="one" title="${esc(tm.full||tm.t)}">${esc(tm.t)}</span></p>
-     <p class="m where">${ic('pin')}<span>${esc(place)}</span></p>
-    </div>
-    <div class="acts">
-     <button type="button" class="mre" data-a="more" aria-label="Detalhes: ${esc(e.name)}">Detalhes</button>
-     ${priceShort(e)?`<p class="pr">${priceShort(e)}</p>`:''}
-     ${it.note?`<span class="hasn" title="Tem nota">${ic('note')}</span>`:''}
-    </div>
-   </div>
-  </article>`;
 }
 /* ---------- agenda: shows por dia, exposições em cartaz e o que vem depois ---------- */
 /* com data marcada = começa e termina em até uma semana; o resto é "em cartaz" */
@@ -1097,6 +1085,24 @@ function thumb(e){const ph=photoFor(e);return `${typeCover(e)}${ph.src?`<img src
 function cartaz(e){
   const l=e.end&&started(e)?daysBetween(todayStr(),e.end):99;
   return `<article class="cz k-${SLUG[e.cat]}${noC(e)}" data-id="${esc(e.id)}" aria-labelledby="t-${esc(e.id)}"><div class="ph">${thumb(e)}${l<=21?`<span class="falta">${l===0?'Termina hoje':l===1?'Falta 1 dia':`Faltam ${l} dias`}</span>`:''}</div>${bmk(e,'bmk')}${nome(e)}<p class="mt"><span>${esc(placeOf(e))}</span></p><p class="mt"><b>${until(e)}</b>${flags(e)}</p></article>`;
+}
+/* grade: mesma linguagem dos cartazes da agenda, com a data sobre a capa */
+function ficha(e){
+  const d=dated(e),hr=hourOf(e),ss=sessoes(e),p=priceTxt(e),l=e.end&&started(e)?daysBetween(todayStr(),e.end):99;
+  const sel=d?`<span class="dcv" aria-hidden="true"><b>${e.start.slice(8)}</b>${MES[+e.start.slice(5,7)-1]}</span>`:l>=0&&l<=21?`<span class="falta">${l===0?'Termina hoje':l===1?'Falta 1 dia':`Faltam ${l} dias`}</span>`:'';
+  const quando=d?(e.end>e.start?'De '+sd(e.start)+' a '+sd(e.end):cap(wdOf(e.start))+', '+sd(e.start))+(ss?', '+ss:hr?', '+(hr.door?'portões '+hr.h:hr.h):''):until(e);
+  return `<article class="cz gz k-${SLUG[e.cat]}${noC(e)}" data-id="${esc(e.id)}" aria-labelledby="t-${esc(e.id)}"><div class="ph">${thumb(e)}${sel}</div>${bmk(e,'bmk')}<p class="mt gt"><span class="tl"><span class="tg t-${SLUG[e.cat]}">${esc(e.cat)}</span></span>${flags(e)}</p>${nome(e)}<p class="mt"><b>${quando}</b></p><p class="mt"><span>${esc(placeOf(e))}</span></p>${p&&!e.free?`<p class="mt gp"><b>${nb(p)}</b></p>`:''}</article>`;
+}
+function grade(list){
+  const bloco=l=>`<div class="cg">${l.map(ficha).join('')}</div>`;
+  if(F.sort!=='date')return bloco(list);
+  const t=todayStr(),cur=list.filter(e=>!isPast(e)),past=list.filter(isPast),ex=cur.filter(e=>!dated(e)),M=new Map();
+  for(const e of cur.filter(dated)){const k=(e.start>t?e.start:t).slice(0,7);M.has(k)?M.get(k).push(e):M.set(k,[e])}
+  const S=[...M].map(([k,l])=>[cap(MESL[+k.slice(5)-1])+(k.slice(0,4)===curYear()?'':' de '+k.slice(0,4)),l]);
+  /* em cartaz entra depois do mês atual, como na agenda */
+  if(ex.length)S.splice(M.has(t.slice(0,7))?1:0,0,['Em cartaz',[...ex].sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999')||a.name.localeCompare(b.name,'pt'))]);
+  if(past.length)S.push(['Já passaram',past]);
+  return S.map(([h,l],i)=>`<section class="gs" aria-labelledby="gs${i}"><div class="sh"><h2 id="gs${i}">${h}</h2><span>${l.length} ${l.length===1?'evento':'eventos'}</span></div>${bloco(l)}</section>`).join('');
 }
 function linha(e){return `<article class="ln k-${SLUG[e.cat]}${noC(e)}" data-id="${esc(e.id)}" aria-labelledby="t-${esc(e.id)}"><div class="ph">${thumb(e)}</div><div class="bd">${nome(e)}<p class="mt"><span>${esc(placeOf(e))}</span><b>${until(e)}</b>${flags(e)}</p></div>${bmk(e,'bk')}</article>`}
 function agenda(list){
@@ -1188,13 +1194,13 @@ function render(){
   $('listBtn').hidden=!EV.some(e=>items[e.id]?.decision==='fui');
   const out=$('out'),ag=view==='agenda'&&F.sort==='date'&&list.length>0;
   const foc=document.activeElement,fk=foc?.closest?.('#out [data-id],#depois [data-id]'),fa=fk&&foc.dataset.a;
-  out.className=ag?'ag':'grid';let html='',later='';
+  out.className=ag?'ag':list.length?'gr':'grid';let html='',later='';
   if(!list.length){
     const sug=activeFilters().map(f=>{const T=cloneS(F);f.rm(T);return {f,n:visible(T).length}}).filter(x=>x.n>0).sort((x,y)=>y.n-x.n).slice(0,3);
     html=`<div class="empty"><p>${F.onlyNew&&!lote?'Nenhuma novidade desde a última vez que você olhou.':'Nenhum evento com esses filtros.'}</p>${F.cat.length===1&&F.cat[0]==='Teatro'&&!EV.some(e=>e.cat==='Teatro')?'<p class="hint2">A programação dos teatros públicos (CIC, TAC, Pedro Ivo) para 2027 ainda não foi divulgada.</p>':''}`+(sug.length?`<p class="hint2">Tire um filtro para ver mais:</p><div class="sug">`+sug.map(({f,n})=>`<button type="button" class="q" data-rm="${esc(f.id)}">Tirar ${esc(f.label)}<b>+${n}</b></button>`).join('')+`</div>`:'')+`</div>`;
   }
   else if(ag)[html,later]=agenda(list);
-  else html=list.map((e,i)=>card(e,i)).join('');
+  else html=grade(list);
   out.innerHTML=html;$('depois').innerHTML=later;$('depois').hidden=!later;
   if(fa)document.querySelector(`[data-id="${CSS.escape(fk.dataset.id)}"] [data-a="${fa}"]`)?.focus({preventScroll:true});
   if(!entered&&list.length){entered=true;[...out.querySelectorAll('.ev,.dg,.cz')].slice(0,12).forEach((c,i)=>{c.style.animation=`rise .7s cubic-bezier(.2,.7,.2,1) ${i*45}ms backwards`})}
@@ -1224,7 +1230,7 @@ function renderQuick(){
   });
   keep($('radar'),()=>{
     const x=$('radar').firstElementChild?.scrollLeft||0;
-    $('radar').innerHTML=`<div class="qg" role="group" aria-labelledby="ql2"><span class="ql" id="ql2">Meu radar</span>${chip('new',true)}${chip('fol')}${chip('vou')}${chip('went')}${chip('nao')}</div>`;
+    $('radar').innerHTML=`<div class="qg" role="group" aria-label="Minhas marcações">${chip('new',true)}${chip('fol')}${chip('vou')}${chip('went')}${chip('nao')}</div>`;
     if(x)$('radar').firstElementChild.scrollLeft=x;
   });
 }
@@ -1555,7 +1561,7 @@ $('dias').addEventListener('click',ev=>{
 $('clear').addEventListener('click',()=>{const s=F.sort;Object.assign(F,cloneS(FDEF),{sort:s});syncControls();render();snap()});
 function setView(v){view=v;if(v==='agenda')F.sort='date';try{localStorage.setItem('radar-view',v)}catch{}syncControls();render();snap()}
 {const tb=$('topBtn');let tk=0;
- const upd=()=>{tk=0;tb.hidden=window.scrollY<Math.max(900,innerHeight*1.4)};
+ const upd=()=>{tk=0;/* some quando o link do rodapé aparece */tb.hidden=window.scrollY<Math.max(900,innerHeight*1.4)||document.querySelector('footer .fend').getBoundingClientRect().top<innerHeight};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});
  tb.addEventListener('click',()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'});$('dias').querySelector('button')?.focus({preventScroll:true})});upd()}
 $('vGrid').addEventListener('click',()=>setView('grid'));
@@ -1590,6 +1596,7 @@ async function start(hot){
   restore(hot);
   try{const r=await fetch('events.json',{cache:'no-store'});EV=await r.json()}catch(err){$('out').innerHTML='<div class="empty">Não consegui carregar a lista de eventos. Recarregue a página.</div>';return}
   fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.conferido))$('confTxt').textContent=daysBetween(d.conferido,todayStr())>2?`Atenção: a agenda não é conferida desde ${br(d.conferido)}.`:`Agenda conferida em ${br(d.conferido)}.`;if(d.curadoria)$('curTxt').textContent=d.curadoria}).catch(()=>{});
+  fetch('fontes.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{const n=l.filter(f=>f.situacao==='ativa').length;if(n){$('fonTxt').textContent=`Ao todo, ${n} páginas acompanhadas em rodízio.`;$('fonTxt').hidden=false}}).catch(()=>{});
   buildCV();renderVenues();initSk();syncControls();render();connect();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
