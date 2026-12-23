@@ -54,7 +54,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 
 ## status.json
 - `conferido`: data da conferência (`AAAA-MM-DD`), mesmo quando nada mudou.
-- `curadoria`: frase do rodapé sobre a programação dos teatros. Atualize quando deixar de ser verdade.
+- `curadoria`: registro interno sobre a programação dos teatros (não aparece mais na página). Atualize quando deixar de ser verdade.
 
 ## Antes de enviar
 Rode `python3 ferramentas/validar.py`. Se falhar, corrija os dados, não o validador. Se não der para corrigir, não envie nada e avise.
