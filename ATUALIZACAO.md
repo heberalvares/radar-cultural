@@ -5,6 +5,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 ## O que entra
 - Eventos presenciais em Florianópolis de **teatro, shows e exposições**. Vizinhas (São José, Palhoça) só para atração de destaque.
 - Ficam de fora: festas de clube, baladas em Jurerê, música eletrônica de festa, programação de shopping, stand-up de bar, cursos, palestras, feiras e eventos infantis genéricos.
+- Exceção: evento que o dono enviou por link entra e fica, mesmo fora do critério (ex.: Trip to Deep, Réveillon Bosque, Museu das Ilusões). A exceção vale só para o evento enviado, não para o gênero.
 - Teatro é a categoria mais vazia: procure sempre (CIC/Teatro Ademir Rosa, TAC, Teatro Pedro Ivo, Teatro da UFSC, Sesc Prainha, Casa Vermelha, grupos locais).
 
 ## Onde procurar
@@ -31,6 +32,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 
 ## Regras dos dados
 - **Nunca apague um evento e nunca mude um `id`.** As marcações do dono dependem deles, e os eventos passados formam o histórico.
+- Mesmo evento em datas distantes (ex.: Candlelight): um registro só, com a próxima data em `start` e `end` e as outras em `why`. Quando a data passar, mude para a seguinte.
 - Cancelado: mantenha, comece `why` com "Cancelado: ", informe a fonte e atualize `updated`.
 - Evento novo: `added` e `updated` com a data e hora de São Paulo, no formato `AAAA-MM-DDTHH:MM`.
 - Evento existente: mude `updated` só se data, horário, local, preço ou situação mudou. Reescrever texto não conta.
