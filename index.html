@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar cultural</title>
-<meta name="description" content="Agenda pessoal de teatro, shows e exposições em Florianópolis.">
+<meta name="description" content="Agenda de teatro, shows e exposições em Florianópolis.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fffaf7">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -94,7 +94,7 @@ a{color:var(--act)}
  </div>
  <div class="hero">
   <svg class="hwave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w1" d="M0 66C180 14 360 18 540 60S900 122 1100 68S1340 28 1440 56V120H0Z"/><path class="w2" d="M0 92C220 50 420 58 640 92S1020 128 1220 90S1380 70 1440 84V120H0Z"/></svg>
-  <p class="eyebrow">Agenda pessoal · Teatro, shows e exposições</p>
+  <p class="eyebrow">Agenda cultural</p>
   <h1>Radar cultural<br>de Florianópolis</h1>
   <p class="sub" id="sub"></p>
  </div>
@@ -379,7 +379,7 @@ dialog#evDlg::backdrop,dialog#listDlg::backdrop{background:rgba(28,57,70,.4);bac
   </div>
  </div>
  <h2 class="sr">Eventos</h2>
- <div class="sybar" id="syBar" hidden><span>Suas marcações estão só neste aparelho.</span><button type="button" class="btn" id="syOpen">Sincronizar</button></div>
+ <div class="sybar" id="syBar" hidden><span id="syBarTxt">Suas marcações estão só neste aparelho.</span><button type="button" class="btn" id="syOpen">Entrar no meu perfil</button></div>
  <div id="out" class="grid" tabindex="-1"></div>
 </main>
 <section id="depois" class="depois" aria-labelledby="dpT" hidden></section>
@@ -392,14 +392,24 @@ dialog#evDlg::backdrop,dialog#listDlg::backdrop{background:rgba(28,57,70,.4);bac
  <div class="foot"><button type="button" class="btn pri" id="copyList">Copiar lista</button></div>
 </div></dialog>
 <dialog id="syDlg" aria-labelledby="syTitle"><form class="evd syf" id="syForm" novalidate>
- <div class="top"><h2 id="syTitle">Sincronizar aparelhos</h2><button type="button" class="xbtn" id="syClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
- <p id="syTxt">Digite o seu código. Use o mesmo no celular e no computador.</p>
+ <div class="top"><h2 id="syTitle">Entrar no meu perfil</h2><button type="button" class="xbtn" id="syClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <p id="syTxt"></p>
+ <label for="syNome">Nome</label><input id="syNome" type="text" maxlength="30" autocomplete="username" autocapitalize="words" spellcheck="false" aria-describedby="syErr">
  <label for="syCod">Código</label><input id="syCod" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="syErr">
  <div id="syRep" hidden><label for="syCod2">Repita o código</label><input id="syCod2" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="syErr"></div>
  <label class="syv"><input type="checkbox" id="syVer"> Mostrar código</label>
+ <p class="syn" id="syNota" hidden>Guarde bem o código: não dá para recuperar. As outras pessoas não veem suas marcações e notas, mas quem administra o radar tem acesso ao banco de dados.</p>
  <p class="sye" id="syErr" aria-live="polite"></p>
- <button type="submit" class="btn pri" id="syOk">Conectar</button>
+ <button type="submit" class="btn pri" id="syOk">Entrar</button>
+ <button type="button" class="sytroca" id="syTroca"></button>
 </form></dialog>
+<dialog id="cvDlg" aria-labelledby="cvTitle"><div class="evd syf">
+ <div class="top"><h2 id="cvTitle">Convidar amigos</h2><button type="button" class="xbtn" id="cvClose" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <p id="cvTxt"></p>
+ <div id="cvBox" hidden><label for="cvLink">Link de convite</label><input id="cvLink" type="text" readonly></div>
+ <p class="sye" id="cvErr" aria-live="polite"></p>
+ <button type="button" class="btn pri" id="cvOk">Criar link de convite</button>
+</div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <style>
@@ -725,14 +735,15 @@ nav.w{padding-top:18px}
 /* ---------- sincronização ---------- */
 .sybar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:18px 0 0;padding:10px 10px 10px 18px;border-radius:14px;background:light-dark(#fdeedd,#1d434e);color:var(--ink);font-size:14.5px}
 .sybar[hidden]{display:none}.sybar .btn,.syf .btn{min-height:44px}
-#syDlg{width:min(440px,calc(100vw - 32px));max-width:none;padding:0;border:0;border-radius:22px;background:var(--sheet);color:var(--ink)}#syDlg::backdrop{background:rgba(14,38,46,.45)}
-.syf{padding:26px}.syf .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}.syf h2{margin:0;font:800 24px/1.1 var(--head);letter-spacing:-.03em}
+#syDlg,#cvDlg{width:min(440px,calc(100vw - 32px));max-width:none;padding:0;border:0;border-radius:22px;background:var(--sheet);color:var(--ink)}#syDlg::backdrop,#cvDlg::backdrop{background:rgba(14,38,46,.45)}
+.evd.syf{display:block;padding:26px}.syf .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}.syf h2{margin:0;font:800 24px/1.1 var(--head);letter-spacing:-.03em}
 .syf p{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:1.5}
 .syf label{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
 .syf input:not([type=checkbox]){width:100%;box-sizing:border-box;height:48px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:var(--sheet);color:var(--ink);font:500 16px/1 var(--head)}
 .syf .syv{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:500}.syv input{width:20px;height:20px;margin:0;accent-color:var(--act)}
 .syf .sye{margin:0 0 10px;min-height:22px;color:light-dark(#a3321c,#ffb8a6);font-weight:600;font-size:14px}
 .syf .btn.pri{width:100%;justify-content:center}
+.syf .syn{margin:6px 0 10px;font-size:13.5px}.sytroca{display:block;width:100%;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--act);font:600 14px/1.4 var(--head);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.sytroca[hidden]{display:none}
 #syFoot button{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.rot,.rw{transition:none}}
 /* ---------- grade ---------- */
@@ -794,7 +805,7 @@ footer ul{margin:0;padding:0;list-style:none}
 footer .fx p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink)}
 footer .fl{display:flex;flex-wrap:wrap;gap:0 28px}
 footer .fl a,#syFoot button{display:inline-flex;align-items:center;min-height:44px;padding:0;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-#syFoot:empty{display:none}
+#syFoot{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;font-size:14px}#syFoot:empty{display:none}
 @media(pointer:coarse){.fk{min-height:44px}}
 @media(max-width:1080px){footer .fr{grid-template-columns:minmax(0,1fr)}footer .fb{display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px}footer .fb p{margin:0}}
 @media(max-width:760px){footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fbase{grid-template-columns:minmax(0,1fr)}}
@@ -1373,9 +1384,17 @@ function patchItem(id,p){items[id]={...(items[id]||{}),...p,updatedAt:new Date()
 const API='https://radar-cultural-api.heber-alvares.workers.dev';
 let chave=null,pend=new Set(),syT,syOn=false,syDe=false;
 const pendSet=()=>{try{localStorage.setItem('radar-pend',JSON.stringify([...pend]))}catch{}};
-async function derivar(cod){
+let perfil=null,convite='';
+const NADA='marcações salvas só neste navegador';
+const guarda=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const le=k=>{try{return localStorage.getItem(k)}catch{return null}};
+/* igual ao nomeId() do serviço */
+const nomeId=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+/* o primeiro perfil nasceu antes dos nomes e mantém o tempero antigo, para o código dele continuar valendo */
+const tempero=n=>n==='heber'?'radar-cultural/heberalvares/v1':'radar-cultural/v2/'+n;
+async function derivar(nome,cod){
   const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(cod),'PBKDF2',false,['deriveBits']);
-  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('radar-cultural/heberalvares/v1'),iterations:600000},k,256);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(tempero(nomeId(nome))),iterations:600000},k,256);
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 async function api(rota,k,corpo){
@@ -1386,17 +1405,22 @@ async function api(rota,k,corpo){
 }
 function syUI(){
   $('syBar').hidden=!API||mode!=='local';
-  $('syFoot').innerHTML=mode==='sync'?'<button type="button" id="sySair">Desconectar este aparelho</button>':'';
+  $('syBarTxt').textContent=convite?'Você recebeu um convite. Com um perfil, suas marcações aparecem no celular e no computador.':'Suas marcações estão só neste aparelho.';
+  $('syOpen').textContent=convite?'Criar meu perfil':'Entrar no meu perfil';
+  $('syFoot').innerHTML=mode==='sync'?(perfil?`<span>Perfil: <b>${esc(perfil.nome)}</b></span>${perfil.dono?'<button type="button" id="syConv">Convidar amigos</button>':''}`:'')+'<button type="button" id="sySair">Desconectar este aparelho</button>':'';
 }
+function setPerfil(p){if(!p)return;const mudou=!perfil||perfil.id!==p.id||perfil.nome!==p.nome||perfil.dono!==p.dono;perfil=p;guarda('radar-perfil',JSON.stringify(p));if(mudou)syUI()}
 function syncJa(ms=500){clearTimeout(syT);syT=setTimeout(sincronizar,ms)}
 async function sincronizar(){
   if(mode!=='sync'||!chave)return;
+  const k=chave;
   if(syOn){syDe=true;return}
   syOn=true;
   const env={};for(const id of pend)if(items[id]?.updatedAt)env[id]=items[id];
   try{
-    const d=await api('/sync',chave,{items:env,meta});
-    if(mode!=='sync')return;
+    const d=await api('/sync',k,{items:env,meta});
+    if(mode!=='sync'||chave!==k)return;
+    setPerfil(d.perfil);
     for(const id in env)if(items[id]?.updatedAt===env[id].updatedAt)pend.delete(id);
     let mudou=false;
     for(const [id,x] of Object.entries(d.items)){const l=items[id];
@@ -1407,7 +1431,8 @@ async function sincronizar(){
     if(syncMsg!=='marcações sincronizadas')setSync('marcações sincronizadas');
     if(mudou)render();
   }catch(err){
-    if(err.cod==='codigo'||err.cod==='sem_codigo'){desconectar();toast('O código deste aparelho não vale mais. Conecte de novo.')}
+    if(chave!==k)return;
+    if(err.cod==='codigo'){desconectar();toast('O código deste aparelho não vale mais. Conecte de novo.')}
     else{console.error(err);setSync('sem conexão, suas marcações serão enviadas depois');syncJa(30000)}
   }finally{syOn=false;if(syDe){syDe=false;syncJa()}}
 }
@@ -1419,34 +1444,87 @@ function ligar(k,tudo){
 }
 function desconectar(){
   chave=null;mode='local';pend.clear();clearTimeout(syT);
-  try{localStorage.removeItem('radar-chave');localStorage.removeItem('radar-pend')}catch{}
-  setSync('marcações salvas só neste navegador');syUI();
+  guarda('radar-chave',null);guarda('radar-pend',null);perfil=null;
+  setSync(NADA);syUI();
 }
-function syAbrir(){$('syForm').reset();$('syRep').hidden=true;$('syErr').textContent='';$('syCod').type=$('syCod2').type='password';$('syOk').textContent='Conectar';
-  $('syTxt').textContent='Digite o seu código. Use o mesmo no celular e no computador.';$('syDlg').showModal();$('syCod').focus()}
+/* sair limpa as marcações deste aparelho, para não passarem ao próximo perfil que entrar aqui */
+async function sair(){
+  while(syOn)await new Promise(r=>setTimeout(r,100));
+  if(pend.size)await sincronizar();
+  if(pend.size){toast('Há marcações que ainda não foram enviadas. Confira a internet e tente de novo.');return}
+  desconectar();limparLocal();render();
+  toast('Aparelho desconectado. Suas marcações continuam salvas no seu perfil.');
+}
+function limparLocal(){items={};meta=structuredClone(DEFAULT_META);lote=null;lsSet();guarda('radar-perfil',null)}
+let criando=false;
+function syModo(novo){
+  criando=novo;$('syRep').hidden=!novo;$('syNota').hidden=!novo;$('syErr').textContent='';
+  $('syTitle').textContent=novo?'Criar meu perfil':'Entrar no meu perfil';
+  $('syTxt').textContent=novo?'Escolha um nome e um código. Você vai usar os dois no celular e no computador.':convite?'Use o nome e o código que você criou.':'Use o nome e o código que você criou. Ainda não tem perfil? Peça um link de convite a quem te enviou o radar.';
+  $('syCod').autocomplete=novo?'new-password':'current-password';
+  $('syOk').textContent=novo?'Criar perfil':'Entrar';
+  $('syTroca').hidden=!convite;$('syTroca').textContent=novo?'Já tenho perfil':'Criar um perfil novo';
+}
+function syAbrir(){$('syForm').reset();$('syCod').type=$('syCod2').type='password';syModo(!!convite);if(!$('syDlg').open)$('syDlg').showModal();$('syNome').focus()}
 $('syOpen').addEventListener('click',syAbrir);
+$('syTroca').addEventListener('click',()=>{syModo(!criando);$('syNome').focus()});
 $('syClose').addEventListener('click',()=>$('syDlg').close());
-$('syFoot').addEventListener('click',e=>{if(e.target.id==='sySair'){desconectar();toast('Aparelho desconectado. As marcações continuam salvas nos outros.')}});
+$('syFoot').addEventListener('click',e=>{if(e.target.id==='sySair')sair();else if(e.target.id==='syConv')cvAbrir()});
 $('syVer').addEventListener('change',e=>{$('syCod').type=$('syCod2').type=e.target.checked?'text':'password'});
 $('syForm').addEventListener('input',()=>{$('syErr').textContent=''});
 $('syForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const c=$('syCod').value.trim(),novo=!$('syRep').hidden,ok=$('syOk'),er=t=>{$('syErr').textContent=t};
-  if(c.length<10)return er('Use pelo menos 10 caracteres.');
-  if(novo&&$('syCod2').value.trim()!==c)return er('Os dois códigos não são iguais.');
+  const nome=$('syNome').value.trim(),c=$('syCod').value.trim(),novo=criando,ok=$('syOk'),er=(t,id)=>{$('syErr').textContent=t;$(id)?.focus()};
+  if(!/^[a-z0-9][a-z0-9 ._-]{1,29}$/.test(nomeId(nome)))return er('Digite um nome de 2 a 30 letras ou números.','syNome');
+  if(c.length<10)return er('O código precisa ter pelo menos 10 caracteres.','syCod');
+  if(novo&&$('syCod2').value.trim()!==c)return er('Os dois códigos não são iguais.','syCod2');
   if(ok.getAttribute('aria-busy')==='true')return;
-  ok.setAttribute('aria-busy','true');ok.textContent='Conectando...';
+  ok.setAttribute('aria-busy','true');ok.textContent=novo?'Criando...':'Entrando...';
   try{
-    const k=await derivar(c);
-    await api(novo?'/criar':'/sync',k);
-    try{localStorage.setItem('radar-chave',k)}catch{}
-    $('syDlg').close();await ligar(k,true);
-    toast(novo?'Código criado. Agora use o mesmo código no outro aparelho.':'Aparelho conectado.');
+    const k=await derivar(nome,c),d=await api(novo?'/criar':'/sync',k,novo?{nome,convite}:{});
+    /* aparelho que era de outro perfil: não mistura as marcações */
+    let antes=null;try{antes=JSON.parse(le('radar-perfil')||'null')}catch{}
+    if(antes&&antes.id!==d.perfil.id)limparLocal();
+    guarda('radar-chave',k);guarda('radar-convite',null);convite='';
+    $('syDlg').close();setPerfil(d.perfil);await ligar(k,true);render();
+    toast(novo?`Perfil criado, ${d.perfil.nome}. No outro aparelho, use o mesmo nome e código.`:`Você entrou como ${d.perfil.nome}.`);
   }catch(err){
-    if(err.cod==='sem_codigo'){$('syRep').hidden=false;$('syTxt').textContent='Este é o primeiro aparelho. Repita o código para criá-lo. Guarde-o bem: não dá para recuperar pelo site.';$('syCod2').focus()}
-    else er({codigo:'Código incorreto.',espera:'Muitas tentativas. Espere 15 minutos.'}[err.cod]||'Não consegui conectar. Confira a internet e tente de novo.');
-  }finally{ok.removeAttribute('aria-busy');ok.textContent=$('syRep').hidden?'Conectar':'Criar código'}
+    er({codigo:'Nome ou código incorreto.',convite:'Este convite não vale mais. Peça um novo link.',nome:'Esse nome já está em uso. Escolha outro.',nome_invalido:'Esse nome não pode ser usado. Escolha outro.',espera:'Muitas tentativas. Espere 15 minutos.'}[err.cod]||'Não consegui conectar. Confira a internet e tente de novo.',err.cod==='nome'?'syNome':'');
+  }finally{ok.removeAttribute('aria-busy');ok.textContent=criando?'Criar perfil':'Entrar'}
 });
+/* convite: o código vai depois do #, que o navegador não envia ao site */
+function lerConvite(){
+  const m=/^#convite=([0-9a-f]{32})$/.exec(location.hash);
+  if(m)history.replaceState(null,'',location.pathname+location.search);
+  if(le('radar-chave')){if(m)toast('Você já está conectado neste aparelho.');return}
+  if(m)guarda('radar-convite',m[1]);
+  convite=le('radar-convite')||'';
+  if(m){syUI();syAbrir()}
+}
+function cvAbrir(){
+  $('cvBox').hidden=true;$('cvErr').textContent='';$('cvOk').textContent='Criar link de convite';
+  $('cvTxt').textContent='Quem abrir o link pode criar um perfil próprio, separado do seu. Ele vale por 30 dias, para até 20 perfis. Criar um link novo cancela o anterior.';
+  $('cvDlg').showModal();
+}
+$('cvClose').addEventListener('click',()=>$('cvDlg').close());
+$('cvOk').addEventListener('click',async()=>{
+  const b=$('cvOk');
+  if(!$('cvBox').hidden){
+    const url=$('cvLink').value;
+    if(navigator.share&&mqCoarse.matches){try{await navigator.share({title:'Radar cultural',text:'Entre no meu radar de eventos em Florianópolis:',url})}catch{}return}
+    let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch{$('cvLink').select();try{ok=document.execCommand('copy')}catch{}}
+    b.textContent=ok?'Link copiado':'Selecione o link e copie';setTimeout(()=>{if(!$('cvBox').hidden)b.textContent='Copiar link'},2500);return;
+  }
+  if(b.getAttribute('aria-busy')==='true')return;
+  b.setAttribute('aria-busy','true');b.textContent='Criando...';$('cvErr').textContent='';let feito=false;
+  try{
+    const d=await api('/convite',chave);
+    $('cvLink').value=location.origin+location.pathname+'#convite='+d.convite;$('cvBox').hidden=false;feito=true;
+    $('cvTxt').textContent=`Envie este link aos seus amigos. Ele vale até ${br(d.ate.slice(0,10))}, para até ${d.maximo} perfis.`;
+  }catch{$('cvErr').textContent='Não consegui criar o link. Confira a internet e tente de novo.'}
+  finally{b.removeAttribute('aria-busy');b.textContent=feito?(navigator.share&&mqCoarse.matches?'Enviar link':'Copiar link'):'Criar link de convite'}
+});
+addEventListener('hashchange',()=>{if(mode!=='db'&&/^#convite=/.test(location.hash))lerConvite()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncJa(100)});
 addEventListener('online',()=>syncJa(100));
 setInterval(()=>{if(document.visibilityState==='visible')syncJa(0)},60000);
@@ -1492,9 +1570,10 @@ function useLocal(msg){
     history.replaceState(null,'',location.pathname);
   }
   syncMsg=msg;
-  let k=null;try{k=localStorage.getItem('radar-chave')}catch{}
+  const k=le('radar-chave');
+  if(k)try{perfil=JSON.parse(le('radar-perfil')||'null')}catch{}
   if(API&&/^[0-9a-f]{64}$/.test(k||''))ligar(k,!!mk);
-  syUI();render();
+  syUI();render();lerConvite();syUI();
 }
 
 /* ---------- eventos da interface ---------- */
