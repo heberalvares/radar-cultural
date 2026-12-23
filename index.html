@@ -800,11 +800,11 @@ nav.w{padding-top:18px}
   </div>
   <div class="cur">
    <h2>Curadoria</h2>
-   <p>A programação dos teatros públicos (CIC, TAC, Pedro Ivo) para 2027 ainda não foi divulgada. Ficaram de fora festas de clube, shows de balada em Jurerê, programação natalina de shopping e stand-up de bar, por serem genéricos para este recorte.</p>
+   <p><span id="curTxt">A programação dos teatros públicos (CIC, TAC, Pedro Ivo) para 2027 ainda não foi divulgada.</span> Ficaram de fora festas de clube, shows de balada em Jurerê, programação natalina de shopping e stand-up de bar, por serem genéricos para este recorte.</p>
    <p>Quando não há foto de fonte oficial, a capa é um desenho com o nome do local.</p>
   </div>
  </div>
- <div class="fend"><span>Base levantada em 21/12/2026. Suas marcações e notas são só suas.</span><span id="syFoot"></span><a href="#">Voltar ao topo</a></div>
+ <div class="fend"><span><span id="confTxt">Agenda conferida em 22/12/2026.</span> Suas marcações e notas são só suas.</span><span id="syFoot"></span><a href="#">Voltar ao topo</a></div>
 </div></footer>
 </div>
 
@@ -1580,6 +1580,7 @@ function restore(d){
 async function start(hot){
   restore(hot);
   try{const r=await fetch('events.json',{cache:'no-store'});EV=await r.json()}catch(err){$('out').innerHTML='<div class="empty">Não consegui carregar a lista de eventos. Recarregue a página.</div>';return}
+  fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(/^\d{4}-\d\d-\d\d$/.test(d.conferido))$('confTxt').textContent=`Agenda conferida em ${br(d.conferido)}.`;if(d.curadoria)$('curTxt').textContent=d.curadoria}).catch(()=>{});
   buildCV();renderVenues();initSk();syncControls();render();connect();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

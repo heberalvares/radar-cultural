@@ -1,0 +1,62 @@
+"""Confere events.json e status.json contra a versão no ar (origin/main). Sai com erro se algo não puder ser enviado."""
+import json, re, subprocess, sys, datetime as D, pathlib
+R = pathlib.Path(__file__).resolve().parent.parent
+git = lambda *a: subprocess.run(['git', '-C', str(R), *a], capture_output=True, text=True, check=True).stdout
+err = []
+try:
+    ev = json.loads((R / 'events.json').read_text('utf-8')); st = json.loads((R / 'status.json').read_text('utf-8'))
+except Exception as e:
+    sys.exit(f'JSON inválido: {e}')
+old = {e['id']: e for e in json.loads(git('show', 'origin/main:events.json'))}
+def data(v):
+    try: return isinstance(v, str) and len(v) == 10 and bool(D.date.fromisoformat(v))
+    except ValueError: return False
+OB = 'id name cat start end time venue area why url src ver base tags added updated free inteira pnote'.split()
+OP = 'photo imgSrc imgUrl photoKind photoPos'.split()
+ids, chave = set(), {}
+for e in ev:
+    i = e.get('id', '?'); novo = i not in old
+    x = lambda m: err.append(f'{i}: {m}')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,110}', str(i)): x('id inválido')
+    if i in ids: x('id repetido')
+    ids.add(i)
+    if novo or e != old[i]:
+        falta = [k for k in OB if k not in e and k not in ('updated', 'inteira', 'pnote')] if not novo else [k for k in OB if k not in e]
+        if falta: x(f'faltam campos {falta}')
+        if set(e) - set(OB) - set(OP): x(f'campos desconhecidos {sorted(set(e) - set(OB) - set(OP))}')
+        for k in ('name', 'time', 'venue', 'area', 'why', 'src'):
+            if not isinstance(e.get(k), str) or not e[k].strip(): x(f'{k} vazio')
+        if e.get('cat') not in ('Teatro', 'Show', 'Exposição'): x('cat inválida')
+        if e.get('ver') not in ('oficial', 'imprensa', 'confirmar'): x('ver inválido')
+        if e.get('base') not in (1, 2, 3, 4, 5): x('base inválida')
+        if not isinstance(e.get('free'), bool): x('free deve ser true ou false')
+        if not isinstance(e.get('tags'), list) or not all(isinstance(t, str) and t for t in e['tags']): x('tags inválidas')
+        for k in ('start', 'end'):
+            if e.get(k) is not None and not data(e[k]): x(f'{k} inválido')
+        if e.get('cat') != 'Exposição' and not e.get('start'): x('show ou peça sem data')
+        if e.get('start') and e.get('end') and e['end'] < e['start']: x('termina antes de começar')
+        if not re.match(r'https?://[^\s]+$', str(e.get('url'))) or 'utm_' in str(e.get('url')): x('link inválido ou com utm_')
+        if e.get('photo') and not (R / e['photo']).is_file(): x('foto não existe')
+        if re.search('[\u2014\u2015]', json.dumps(e, ensure_ascii=False)): x('tem travessão longo')
+        agora = (D.datetime.now(D.timezone.utc) - D.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M')
+        if novo:
+            for k in ('added', 'updated'):
+                if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d', str(e.get(k))): x(f'{k} fora do formato')
+                elif not agora[:8] + '00' <= e[k] <= agora[:11] + '23:59': x(f'{k} não é uma data atual')
+            if (e.get('end') or '9999') < agora[:10]: x('evento novo que já passou')
+        elif e.get('added') != old[i].get('added'): x('added não pode mudar')
+    k = (re.sub(r'\W+', '', str(e.get('name')).lower()), e.get('start'))
+    if k in chave: err.append(f'{i}: parece repetir {chave[k]}')
+    chave[k] = i
+sumiu = set(old) - ids
+if sumiu: err.append(f'eventos apagados: {sorted(sumiu)}')
+if not data(st.get('conferido')): err.append('status.json: conferido inválido')
+if not isinstance(st.get('curadoria'), str) or not 20 < len(st['curadoria']) < 400 or '\u2014' in st['curadoria']: err.append('status.json: curadoria inválida')
+mud = [l[3:] for l in git('status', '--porcelain', '-uall').splitlines()] + git('diff', '--name-only', 'origin/main', 'HEAD').split()
+fora = sorted({m for m in mud if m not in ('events.json', 'status.json') and not m.startswith('img/')})
+if fora and '--manutencao' not in sys.argv: err.append(f'arquivos que não podem mudar: {fora}')
+if err: print('REPROVADO'); print('\n'.join('- ' + m for m in err)); sys.exit(1)
+nov = [i for i in ids if i not in old]; alt = [e['id'] for e in ev if e['id'] in old and e != old[e['id']]]
+print(f'APROVADO: {len(ev)} eventos, {len(nov)} novos, {len(alt)} alterados')
+for i in nov: print('  novo:', i)
+for i in alt: print('  alterado:', i)

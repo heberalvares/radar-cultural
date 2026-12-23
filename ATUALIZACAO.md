@@ -1,0 +1,40 @@
+# Como atualizar os eventos do radar
+
+Só três coisas mudam em uma atualização: `events.json`, `status.json` e, se necessário, `img/`. Nunca altere `index.html`, `servico/` ou `ferramentas/`.
+
+## O que entra
+- Eventos presenciais em Florianópolis de **teatro, shows e exposições**. Vizinhas (São José, Palhoça) só para atração de destaque.
+- Ficam de fora: festas de clube, baladas em Jurerê, música eletrônica de festa, programação de shopping, stand-up de bar, cursos, palestras, feiras e eventos infantis genéricos.
+- Teatro é a categoria mais vazia: procure sempre (CIC/Teatro Ademir Rosa, TAC, Teatro Pedro Ivo, Teatro da UFSC, Sesc Prainha, Casa Vermelha, grupos locais).
+
+## Onde procurar
+1. **Fontes de partida:** cultura.sc.gov.br/programacao (todas as páginas), fundacaoculturalbadesc.com/agenda, guiafloripa.com.br/agenda (teatro e espetáculos, shows, exposições), secarte.ufsc.br.
+2. **Casas e venda:** Pensa no Evento (Franz Cabaret, John Bull), Sympla, Blueticket, Meaple, Articket, Shotgun, Livepass, Ticketmaster, Célula Showcase, Bugio, Sesc SC, Arena Opus, Stage Music Park, Museu Victor Meirelles, Fundação Hassis, Biblioteca Pública de SC, Museu de Florianópolis.
+3. **Imprensa e agregadores:** De Olho na Ilha, NSC Total, TocaOnde, Songkick, Bandsintown.
+
+## Regras de verificação
+- Abra a página de cada evento novo antes de incluir. Resultado de busca não basta.
+- Data, horário, local e preço só entram se estiverem escritos na página. Não deduza. Sem horário: `"A confirmar"`. Sem preço: `inteira: null`.
+- `ver`: `oficial` (site do espaço, do órgão ou do artista), `imprensa` (veículo, página de venda ou agregador), `confirmar` (só uma listagem, ou falta local ou horário).
+- Reconfira os eventos futuros que já estão na lista, começando pelos próximos 30 dias e pelos `confirmar`: data, horário, local, preço, cancelamento e prorrogação.
+- Se não conseguir abrir a página de um evento existente, deixe como está.
+
+## Regras dos dados
+- **Nunca apague um evento e nunca mude um `id`.** As marcações do dono dependem deles, e os eventos passados formam o histórico.
+- Cancelado: mantenha, comece `why` com "Cancelado: ", informe a fonte e atualize `updated`.
+- Evento novo: `added` e `updated` com a data e hora de São Paulo, no formato `AAAA-MM-DDTHH:MM`.
+- Evento existente: mude `updated` só se data, horário, local, preço ou situação mudou. Reescrever texto não conta.
+- `id`: minúsculas, números e hífens, com a data no fim quando for show (`franz-dudu-fileti-15-01`).
+- `cat`: `Teatro`, `Show` ou `Exposição`. Exposição sem fim informado: `end: null`. Show de um dia: `end` igual a `start`.
+- Campos: `id, name, cat, start, end, time, venue, area, why, url, src, ver, base, tags, added, updated, free, inteira, pnote`. `base` é a relevância de 1 a 5. `area` é o bairro, ou `Florianópolis` se não informado.
+- Reaproveite nomes de local, bairros e tags que já existem.
+- `why`: uma ou duas frases com fatos da página (quem, o quê, por que é diferente). Sem elogio vazio e sem copiar o texto da fonte.
+- Texto em português do Brasil, sem travessão longo e sem emojis. Links sem `utm_`.
+- **Fotos:** evento novo entra sem foto (a página desenha uma capa). Só reaproveite `photo`, `imgSrc`, `photoKind: "local"` e `photoPos` de outro evento do mesmo local. Não baixe fotos de artistas.
+
+## status.json
+- `conferido`: data da conferência (`AAAA-MM-DD`), mesmo quando nada mudou.
+- `curadoria`: frase do rodapé sobre a programação dos teatros. Atualize quando deixar de ser verdade.
+
+## Antes de enviar
+Rode `python3 ferramentas/validar.py`. Se falhar, corrija os dados, não o validador. Se não der para corrigir, não envie nada e avise.
