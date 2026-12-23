@@ -16,6 +16,8 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 ## Fontes novas
 `fontes.json` é o cadastro de fontes e cresce com o tempo. As listas acima são o ponto de partida.
 - Em toda rodada, procure pelo menos uma fonte que ainda não esteja no cadastro: site ou agenda de teatro, centro cultural, museu, galeria, casa de show, grupo de teatro, universidade, prefeitura, produtora, bilheteria ou veículo local. Comece por teatro.
+- Comece pelas referências do dono: cada link que ele enviou aponta para uma casa, uma produtora e uma bilheteria. Procure a agenda de cada uma e o que mais publicam na Grande Florianópolis.
+- Minha Entrada, Ticketmaster, Eventim e Shotgun recusam navegador automático. Não insista: busque a data no site da casa e horário e preço na imprensa.
 - Caminhos: o local de um evento encontrado, links de agenda nas páginas visitadas, buscas por bairro ou por tipo de espaço.
 - Só entra fonte que você abriu, que publica eventos presenciais da Grande Florianópolis e que teve programação nos últimos 6 meses. Use o endereço da página de agenda, não a página inicial, quando houver.
 - Não entram: sites que exigem login, redes sociais, cópias de outros agregadores e páginas suspeitas.
@@ -28,6 +30,7 @@ Só mudam em uma atualização: `events.json`, `status.json`, `fontes.json` e, s
 - Data, horário, local e preço só entram se estiverem escritos na página. Não deduza. Sem horário: `"A confirmar"`. Sem preço: `inteira: null`.
 - `ver`: `oficial` (site do espaço, do órgão ou do artista), `imprensa` (veículo, página de venda ou agregador), `confirmar` (só uma listagem, ou falta local ou horário).
 - Reconfira os eventos futuros que já estão na lista, começando pelos próximos 30 dias e pelos `confirmar`: data, horário, local, preço, cancelamento e prorrogação.
+- Todo evento futuro precisa ser reconferido pelo menos uma vez a cada 7 dias. Complete o que estiver faltando (horário, preço), troque link quebrado e prefira a página de venda ou oficial à imprensa.
 - Se não conseguir abrir a página de um evento existente, deixe como está.
 
 ## Regras dos dados

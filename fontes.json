@@ -199,7 +199,7 @@
   },
   {
     "nome": "Fever, Florianópolis",
-    "url": "https://feverup.com/pt/florianopolis/candlelight",
+    "url": "https://feverup.com/pt/florianopolis",
     "tipo": "venda",
     "situacao": "ativa",
     "desde": "2026-12-23",
@@ -214,5 +214,41 @@
     "desde": "2026-12-23",
     "visita": "2026-12-23",
     "nota": "O conteúdo só carrega em navegador."
+  },
+  {
+    "nome": "Arena Opus",
+    "url": "https://www.arenaopus.com/",
+    "tipo": "oficial",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Agenda completa da casa em São José, com link do vendedor de cada show. Só atração de destaque."
+  },
+  {
+    "nome": "Jazzinn Gastrobar",
+    "url": "https://www.pensanoevento.com.br/locais/461/jazzinn",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Programação de jazz, MPB e tributos, com horário e preço."
+  },
+  {
+    "nome": "Uhuu, Arena Opus",
+    "url": "https://uhuu.com/",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Vende parte dos shows da Arena Opus. Abre em navegador."
+  },
+  {
+    "nome": "Pensa no Evento, busca por Florianópolis",
+    "url": "https://www.pensanoevento.com.br/eventos/busca?q=florianopolis",
+    "tipo": "venda",
+    "situacao": "ativa",
+    "desde": "2026-12-23",
+    "visita": "2026-12-23",
+    "nota": "Lista por data de todas as casas. Mistura restaurantes: filtrar."
   }
 ]
